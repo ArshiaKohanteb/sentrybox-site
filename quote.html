@@ -103,7 +103,7 @@ td.d small { display: none; margin-top: 3px; font: 400 .92rem/1.3 var(--body); c
 td.q, td.e { color: var(--soft); }
 td.a { font-weight: 600; font-size: 1.1rem; }
 tr.off td.a, tr.off td.d { color: var(--green); }
-.sum { margin: 22px 0 0 auto; width: min(100%, 380px); display: flex; flex-direction: column; gap: 10px; font-variant-numeric: tabular-nums; }
+.sum { margin: 22px 0 0 auto; width: min(100%, 420px); display: flex; flex-direction: column; gap: 10px; font-variant-numeric: tabular-nums; }
 .sum div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; color: var(--soft); }
 .sum .total { padding-top: 16px; margin-top: 4px; border-top: 1px solid var(--line); color: var(--ink); font-weight: 600; }
 .sum .total b { font: 800 clamp(2rem, 3.6vw, 2.7rem)/1 var(--display); letter-spacing: -0.04em; }
@@ -120,12 +120,19 @@ tr.off td.a, tr.off td.d { color: var(--green); }
 .pick input:checked { background: var(--red-btn); border-color: var(--red-btn); }
 .pick input:checked::after { transform: rotate(-45deg) scale(1); }
 .tag { display: inline-block; margin-left: 6px; padding: 3px 8px; border-radius: 999px; background: rgb(255 255 255 / .1); font: 600 .72rem/1 var(--body); font-style: normal; text-transform: uppercase; letter-spacing: .06em; color: var(--soft); vertical-align: 2px; white-space: nowrap; }
-tr.boxhead td { padding: 30px 0 12px; border-bottom: 1.5px solid color-mix(in srgb, var(--acc) 70%, transparent); }
-tr.boxhead:first-child td { padding-top: 18px; }
-tr.boxhead b { font: 800 1.35rem/1 var(--display); letter-spacing: -0.03em; text-transform: uppercase; }
-tr.boxhead span { font: 400 1.35rem/1 var(--serif); font-style: italic; color: var(--acc); }
-tr.boxsum td { padding: 14px 0; color: var(--soft); font-weight: 500; border-bottom: 0; }
-tr.boxsum td.a { color: var(--ink); font-weight: 700; }
+tr.boxsum td { padding: 16px 0 4px; color: var(--ink); font-weight: 600; border-bottom: 0; }
+tr.boxsum td.a { font-weight: 700; font-size: 1.2rem; }
+.boxes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 20px; }
+.bx { display: flex; flex-direction: column; gap: 7px; min-width: 0; padding: 14px 16px; border-radius: 16px; background: rgb(255 255 255 / .06); border: 1px solid var(--line); border-top: 2px solid var(--acc); }
+.bx small { font: 600 .74rem/1 var(--body); text-transform: uppercase; letter-spacing: .07em; color: var(--soft); }
+.bx b { font: 700 1.12rem/1.1 var(--display); letter-spacing: -0.02em; overflow-wrap: anywhere; }
+.sum .less { color: var(--green); }
+.sum .dep { align-items: center; margin: 8px -14px 0; padding: 12px 14px; border-radius: 14px; background: color-mix(in srgb, var(--acc) 15%, transparent); border: 1px solid color-mix(in srgb, var(--acc) 55%, transparent); color: var(--ink); font-weight: 600; }
+.sum .dep span:last-child { font: 800 1.35rem/1 var(--display); letter-spacing: -0.03em; }
+.s-dep { display: flex; flex-direction: column; gap: 5px; margin-top: 6px; padding: 14px 16px; border-radius: 16px; background: color-mix(in srgb, var(--acc) 15%, transparent); border: 1px solid color-mix(in srgb, var(--acc) 55%, transparent); }
+.s-dep small { font: 600 .76rem/1.2 var(--body); text-transform: uppercase; letter-spacing: .07em; }
+.s-dep b { font: 800 1.9rem/1 var(--display); letter-spacing: -0.04em; }
+.s-dep span { color: var(--soft); font-size: .95rem; }
 .show-s { display: none; }
 tr.out td { color: var(--soft); }
 tr.out td.q, tr.out td.e { text-decoration: line-through; }
@@ -164,6 +171,28 @@ tr.out td.a { font-weight: 500; font-size: 1rem; }
 /* phone: total and button stay within reach */
 .bar { display: none; }
 
+.s-ok { padding: 12px 14px; border-radius: 14px; background: color-mix(in srgb, var(--green) 14%, transparent); border: 1px solid color-mix(in srgb, var(--green) 50%, transparent); color: var(--ink); font-size: .98rem; line-height: 1.4; }
+body.accepted .kind i { background: var(--green); animation: none; }
+
+/* the accept step */
+.dlg { width: min(560px, calc(100vw - 24px)); max-height: calc(100svh - 24px); padding: 0; border: 1px solid rgb(255 255 255 / .18); border-radius: 26px; background: #111318; color: var(--ink); overflow: auto; }
+.dlg::backdrop { background: rgb(0 0 0 / .68); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.dlg form { display: flex; flex-direction: column; gap: 16px; padding: clamp(20px, 4vw, 30px); }
+.dlg h2 { font-size: 1.6rem; }
+.dlg h3 { margin: 0 0 8px; font: 600 .8rem/1 var(--body); text-transform: uppercase; letter-spacing: .07em; color: var(--soft); }
+.d-sum { display: flex; flex-direction: column; gap: 8px; padding: 14px 16px; border-radius: 16px; background: rgb(255 255 255 / .06); font-variant-numeric: tabular-nums; }
+.d-sum div { display: flex; justify-content: space-between; gap: 16px; color: var(--soft); }
+.d-sum div span:last-child { white-space: nowrap; }
+.d-sum .t { color: var(--ink); font-weight: 700; font-size: 1.15rem; }
+.terms { max-height: 180px; overflow: auto; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line); white-space: pre-line; font-size: .95rem; line-height: 1.5; color: #d5d6d9; }
+.dlg label.f { display: flex; flex-direction: column; gap: 6px; font: 500 .9rem/1.2 var(--body); color: var(--soft); }
+.dlg label.f input { height: 50px; padding: 0 14px; border-radius: 14px; border: 1px solid rgb(255 255 255 / .22); background: rgb(255 255 255 / .06); color: var(--ink); font: 500 1.05rem/1 var(--body); }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.agree span { font-size: .98rem; line-height: 1.45; }
+.d-err { min-height: 1.3em; color: #ff8a92; font-size: .95rem; }
+.d-btns { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 10px; }
+.btn:disabled { opacity: .6; cursor: default; }
+
 .rv { opacity: 0; transform: translateY(22px); transition: opacity 700ms var(--ease), transform 700ms var(--ease); }
 .rv.in { opacity: 1; transform: none; }
 
@@ -192,6 +221,8 @@ footer .wrap { display: flex; justify-content: space-between; align-items: cente
   .flow { grid-template-columns: minmax(0, 1fr); }
   .hide-s { display: none; }
   .show-s { display: table-cell; }
+  .boxes { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .sum .dep { margin-inline: 0; }
   td.d small { display: block; }
   .meta { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .meta div { border-bottom: 1px solid var(--line); margin-bottom: -1px; }
@@ -209,48 +240,66 @@ footer .wrap { display: flex; justify-content: space-between; align-items: cente
 @media print {
   :root { --bg: #fff; --line: #d6d6d6; --ink: #111; --soft: #555; --red: #c4121d; --green: #0d7a44; --acc: #c4121d; color-scheme: light; }
   body.paid { --acc: #0d7a44; }
-  @page { margin: 15mm; }
-  html, body { background: #fff; font-size: 11pt; }
+  @page { margin: 11mm 13mm; }
+  html, body { background: #fff; font-size: 9.5pt; line-height: 1.35; }
   body::before, .nav .btn, .hero img, .hero::after, .bar, .flowsec, .side .btn, .s-top, .until, .s-rule, .seal { display: none !important; }
   .glass { background: none; border-color: var(--line); box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
   .rv { opacity: 1 !important; transform: none !important; }
-  #opthint, #paywait, .pick input { display: none !important; }
+  #opthint, #paywait, .pick input, .dlg { display: none !important; }
+  .s-ok { background: none; border: 0; padding: 0; }
   .tag { background: none; padding: 0; }
   .w > span, .kind i { animation: none; transform: none; }
   .nav { position: static; }
-  .nav .in { height: auto; padding: 0 0 10pt; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; }
+  .nav .in { height: auto; padding: 0 0 6pt; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; }
   .wrap { padding-inline: 0; max-width: none; }
   .hero { min-height: 0; }
-  .hero .wrap { padding-block: 16pt 0; gap: 8pt; }
+  .hero .wrap { padding-block: 10pt 0; gap: 4pt; }
   .kind { padding: 0; border: 0; }
   .for span { color: var(--soft); }
-  h1 { font-size: 27pt; }
-  h2 { font-size: 12pt; }
+  h1 { font-size: 20pt; }
+  .for { font-size: 10.5pt; }
+  h2 { font-size: 10.5pt; }
   .grid { display: block; padding-bottom: 0; }
-  .main { gap: 0; padding-top: 14pt; }
-  .main > section { padding-top: 16pt; break-inside: avoid; }
-  .main > section > h2, .side h2 { margin-bottom: 8pt; }
+  .main { gap: 0; padding-top: 8pt; }
+  .main > section { padding-top: 9pt; break-inside: avoid; }
+  .main > section > h2, .side h2 { margin-bottom: 4pt; }
   .meta { border-radius: 8pt; }
-  .meta div { padding: 8pt 12pt; }
+  .meta { grid-template-columns: repeat(auto-fit, minmax(90pt, 1fr)); }
+  .meta div { padding: 5pt 9pt; gap: 2pt; border-bottom: 0; margin-bottom: 0; }
+  .meta dt, .setup small, th { font-size: 7.5pt; }
+  .meta dd, .setup b { font-size: 10pt; }
   .setup { grid-template-columns: repeat(3, 1fr); gap: 6pt; }
-  .setup li { padding: 8pt 12pt; border-radius: 8pt; border: 1px solid var(--line); }
+  .setup li { padding: 5pt 9pt; border-radius: 6pt; border: 1px solid var(--line); }
   .setup .ic { display: none; }
   .bill { padding: 0; border: 0; border-radius: 0; }
-  td { padding: 9pt 0; }
+  th { padding: 6pt 0 4pt; }
+  td { padding: 4.5pt 0; }
+  tr.boxsum td { padding: 6pt 0 0; }
+  tr.boxsum td.a { font-size: 11pt; }
+  .sum .total { padding-top: 6pt; }
+  .sum .total b { font-size: 17pt; }
+  .sum .dep span:last-child { font-size: 12pt; }
+  .bx small { font-size: 7pt; }
+  .bx b { font-size: 10.5pt; }
+  .note { padding-left: 9pt; }
   td.d, td.a { font-size: inherit; }
   td.d small { display: none !important; }
   .hide-s { display: table-cell !important; }
   .show-s { display: none !important; }
-  tr.boxhead td { padding: 14pt 0 6pt; }
-  tr.boxhead b, tr.boxhead span { font-size: 12pt; }
-  tr.boxhead, tr.boxsum { break-inside: avoid; break-after: avoid; }
+  .boxes { gap: 6pt; margin-top: 10pt; }
+  .bx { padding: 6pt 9pt; border-radius: 6pt; background: none; gap: 3pt; }
+  .sum { margin-top: 10pt; gap: 5pt; }
+  .sum .dep { margin: 4pt 0 0; padding: 6pt 9pt; border-radius: 6pt; background: none; }
+  td.d { overflow-wrap: break-word; }
   .main > section { break-inside: auto; }
   .stamp { display: inline-block; align-self: flex-end; margin-top: 4pt; padding: 5pt 10pt; border-radius: 999px; border: 1.5px solid var(--green); color: var(--green); font: 600 10pt/1 var(--body); }
   .sum .mo span:first-child::before { background: none; padding: 0; color: var(--soft); }
   .note { color: var(--ink); font-size: inherit; }
-  .side { position: static; margin: 0; padding: 16pt 0 0; border: 0; border-radius: 0; gap: 6pt; break-inside: avoid; }
+  .side { position: static; margin: 0; padding: 9pt 0 0; border: 0; border-radius: 0; gap: 4pt; break-inside: avoid; }
+  .s-text { font-size: inherit; }
   .side h2 { display: block; }
-  footer .wrap { padding-block: 18pt 0; }
+  footer { margin-top: 10pt; font-size: 8pt; }
+  footer .wrap { padding-block: 6pt 0; }
 }
 </style>
 </head>
@@ -292,6 +341,7 @@ footer .wrap { display: flex; justify-content: space-between; align-items: cente
             <thead><tr><th>Item</th><th class="r hide-s">Qty</th><th class="r hide-s">Each</th><th class="r">Amount</th></tr></thead>
             <tbody id="items"></tbody>
           </table>
+          <div class="boxes" id="boxes" hidden></div>
           <div class="sum" id="sum"></div>
         </div>
       </section>
@@ -315,6 +365,8 @@ footer .wrap { display: flex; justify-content: space-between; align-items: cente
       <div class="s-top" id="stop"></div>
       <div class="until" id="until" hidden><i></i><span id="untiltext"></span></div>
       <h2 id="payhead">Ready to go ahead?</h2>
+      <p class="s-ok" id="accnote" hidden></p>
+      <button class="btn" id="accbtn" type="button" hidden>Accept this quote</button>
       <div id="paybtn" hidden></div>
       <p class="s-text strong" id="paywait" hidden></p>
       <p class="s-text" id="pm" hidden></p>
@@ -332,6 +384,20 @@ footer .wrap { display: flex; justify-content: space-between; align-items: cente
   </div>
 </main>
 
+<dialog class="dlg" id="dlg" aria-labelledby="dlghead">
+  <form id="accform" novalidate>
+    <h2 id="dlghead">Accept <em>this quote</em></h2>
+    <div class="d-sum" id="dsum"></div>
+    <div id="dterms" hidden><h3>Terms</h3><div class="terms" id="termstext" tabindex="0"></div></div>
+    <label class="f">Your full name<input id="aname" type="text" autocomplete="name" maxlength="80"></label>
+    <label class="f">Email for your copy<input id="aemail" type="email" autocomplete="email" maxlength="120"></label>
+    <input class="hp" id="acompany" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <label class="pick agree"><input type="checkbox" id="aagree"><span id="astate"></span></label>
+    <p class="d-err" id="aerr" role="alert"></p>
+    <div class="d-btns"><button class="btn btn-g" id="acancel" type="button">Not yet</button><button class="btn" id="ago" type="submit">Accept and sign</button></div>
+  </form>
+</dialog>
+
 <main class="bad" id="bad" hidden>
   <div class="wrap">
     <h1>This link <em>didn't open.</em></h1>
@@ -344,6 +410,8 @@ footer .wrap { display: flex; justify-content: space-between; align-items: cente
 (function () {
   'use strict';
   // Public half of the signing key. The private half never touches this site.
+  // Accepting a quote, and the terms shown before it, go through the SentryBox service.
+  var API = 'https://api.sentrysecurityla.com';
   var PUB = 'BO5DtHFEFQrF3n8aCg0fiCnStXNLB31Wts7BZ8hlrckscuga3bIRUfqFx-1jXm9z8Cp7arVgF1bgLcGbiFIb764';
   var $ = function (id) { return document.getElementById(id); };
   var el = function (tag, text, cls) { var e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
@@ -398,7 +466,7 @@ footer .wrap { display: flex; justify-content: space-between; align-items: cente
     });
   }
 
-  function render(q) {
+  function render(q, token) {
     var paid = q.k === 'i';
     var units = Math.min(50, Math.max(1, Math.floor(+q.u || 1)));
     var word = paid ? 'Invoice' : 'Quote';
@@ -432,38 +500,27 @@ footer .wrap { display: flex; justify-content: space-between; align-items: cente
     addSetup(q.pw === 'pole' ? 'pole' : 'solar', 'Power', POWER[q.pw]);
     (q.ad || []).forEach(function (a) { addSetup(a, 'Add-on', ADD[a]); });
     if (!setup.children.length) $('setupsec').hidden = true;
-    if (units > 1) { $('setuphead').textContent = ''; $('setuphead').append('In each of your ', el('em', units + ' boxes')); }
+    if (units > 1) { $('setuphead').textContent = ''; $('setuphead').append('In each of your ', el('em', units + ' boxes')); $('itemshead').textContent = ''; $('itemshead').append("What's in ", el('em', 'each box')); }
     if ((q.ad || []).indexOf('install') > -1) $('lastStep').textContent = 'We mount it and get it running on site.';
 
     // price lines; a line marked optional can be switched off by the customer to see both totals
-    // several boxes on one quote: each box gets its own copy of the lines, so every box is listed on its own.
-    // Line flags: 1 = optional, 2 = charged once for the whole order.
-    var rows = [], groups = [];
-    var mk = function (r, g) {
-      var qty = +r[1] || 1, each = +r[2] || 0;
-      var o = { name: r[0], qty: qty, each: each, amt: qty * each, opt: !paid && !!(+r[3] & 1), on: true, g: g };
-      rows.push(o); g.rows.push(o);
-    };
-    if (units < 2) { groups.push({ rows: [] }); (q.it || []).forEach(function (r) { mk(r, groups[0]); }); }
-    else {
-      for (var bx = 1; bx <= units; bx++) { var g = { title: 'Box ' + bx, of: 'of ' + units, sumLabel: 'Box ' + bx + ' total', rows: [] }; (q.it || []).forEach(function (r) { if (!(+r[3] & 2)) mk(r, g); }); groups.push(g); }
-      var whole = { title: 'For the whole order', rows: [] }; (q.it || []).forEach(function (r) { if (+r[3] & 2) mk(r, whole); });
-      if (whole.rows.length) groups.push(whole);
-    }
+    // Several boxes on one quote: the lines are the price of ONE box. They are listed once, every box then gets
+    // its own tile, and the order total is boxes x price. Line flags: 1 = optional, 2 = charged once for the order.
+    var rows = [], per = [], once = [];
+    (q.it || []).forEach(function (r) {
+      var qty = +r[1] || 1, each = +r[2] || 0, whole = units > 1 && !!(+r[3] & 2);
+      var o = { name: r[0], qty: qty, each: each, amt: qty * each, mul: whole ? 1 : units, opt: !paid && !whole && !!(+r[3] & 1), on: true };
+      rows.push(o); (whole ? once : per).push(o);
+    });
     var opts = rows.filter(function (r) { return r.opt; });
     var isOn = function (r) { return r.on; };
     var figure = function (inc) {
-      var sub = 0; rows.forEach(function (r) { if (inc(r)) sub += r.amt; });
+      var sub = 0; rows.forEach(function (r) { if (inc(r)) sub += r.amt * r.mul; });
       var tax = q.tx ? Math.round(sub * q.tx) / 100 : 0;
       return { sub: sub, tax: tax, total: sub + tax };
     };
-    var body = $('items');
-    groups.forEach(function (g) {
-      if (g.title) { var hr = el('tr', null, 'boxhead'), hd = el('td'); hd.colSpan = 4; hd.append(el('b', g.title)); if (g.of) hd.append(' ', el('span', g.of)); hr.append(hd); body.append(hr); }
-      g.rows.forEach(line);
-      if (g.sumLabel) { var sr = el('tr', null, 'boxsum'), sl = el('td', g.sumLabel); sl.colSpan = 3; sl.className = 'hide-s'; var sl2 = el('td', g.sumLabel, 'show-s'); g.sum = el('td', '', 'r a'); sr.append(sl, sl2, g.sum); body.append(sr); }
-    });
-    function line(r) {
+    var body = $('items'), boxPrice = null, tiles = [];
+    per.forEach(function (r) {
       var tr = el('tr', null, r.amt < 0 ? 'off' : ''), d = el('td', null, 'd');
       if (r.opt) {
         var lab = el('label', null, 'pick'), words = el('span', r.name);
@@ -475,10 +532,21 @@ footer .wrap { display: flex; justify-content: space-between; align-items: cente
       r.tr = tr; r.cell = el('td', money(r.amt), 'r a');
       tr.append(d, el('td', String(r.qty), 'r q hide-s'), el('td', money(r.each), 'r e hide-s'), r.cell);
       body.append(tr);
+    });
+    if (units > 1) {
+      var sr = el('tr', null, 'boxsum'), sl = el('td', 'Price of one box', 'hide-s'); sl.colSpan = 3;
+      boxPrice = el('td', '', 'r a'); sr.append(sl, el('td', 'Price of one box', 'show-s'), boxPrice); body.append(sr);
+      for (var bx = 1; bx <= units; bx++) { var tile = el('div', null, 'bx'), tv = el('b'); tile.append(el('small', 'Box ' + bx + ' of ' + units), tv); tiles.push(tv); $('boxes').append(tile); }
+      $('boxes').hidden = false;
     }
     var sum = $('sum');
-    var row = function (k, v, cls) { var d = el('div', null, cls), val = el(cls === 'total' ? 'b' : 'span', v); d.append(el('span', k), val); sum.append(d); return { box: d, val: val }; };
+    var row = function (k, v, cls) { var d = el('div', null, cls), key = el('span', k), val = el(cls === 'total' ? 'b' : 'span', v); d.append(key, val); sum.append(d); return { box: d, key: key, val: val }; };
+    var boxesRow = units > 1 ? row('', '') : null;
+    once.forEach(function (r) { row(r.name, money(r.amt), r.amt < 0 ? 'less' : ''); });
     var subRow = row('Subtotal', ''), taxRow = row('Tax (' + (q.tx || 0) + '%)', ''), totalRow = row(paid ? 'Total paid' : 'Total', '', 'total');
+    // a deposit is a share of the total that starts the order; the rest is the balance
+    var dp = paid ? 0 : Math.min(100, Math.max(0, +q.dp || 0));
+    var depRow = dp ? row('Deposit to start (' + dp + '%)', '', 'dep') : null, balRow = dp ? row('Balance after deposit', '') : null;
     var many = units > 1 ? ' (' + units + ' boxes)' : '';
     (q.mo || []).forEach(function (r) { row(r[0] + many, money((+r[1] || 0) * units) + ' / month', 'mo'); });
     if (paid) sum.append(el('span', 'Paid ' + day(q.pd), 'stamp'));
@@ -489,6 +557,8 @@ footer .wrap { display: flex; justify-content: space-between; align-items: cente
     top.append(el('div', (paid ? 'Paid in full' : 'Total') + (units > 1 ? ' · ' + units + ' boxes' : ''), 's-label'), amt);
     if (paid && q.pd) top.append(el('p', 'Paid ' + day(q.pd), 's-sub'));
     if (!paid) top.append(taxNote);
+    var depAmt = el('b'), depBal = el('span');
+    if (dp) { var depBox = el('div', null, 's-dep'); depBox.append(el('small', 'Deposit to start · ' + dp + '%'), depAmt, depBal); top.append(depBox); }
     (q.mo || []).forEach(function (r) { var p = el('p', null, 's-sub'); p.append('Then ', el('b', money((+r[1] || 0) * units) + ' / month'), ' for ' + r[0] + many); top.append(p); });
 
     if (left !== null) {
@@ -506,14 +576,17 @@ footer .wrap { display: flex; justify-content: space-between; align-items: cente
     var payBtn = function () { var a = el('a', '', 'btn'); a.href = payLink; a.rel = 'noopener noreferrer'; return a; };
     var pay1 = payLink ? payBtn() : null, pay2 = payLink ? payBtn() : null;
     var barDl = el('button', paid ? 'Receipt' : 'Download', 'btn btn-w'); barDl.type = 'button'; barDl.addEventListener('click', save);
+    var accBar = el('button', 'Accept', 'btn'); accBar.type = 'button'; accBar.hidden = true;
+    var accStamp = el('span', '', 'stamp'); accStamp.hidden = true;
+    var accepted = null, canAccept = false, terms = '';
     if (payLink) { $('paybtn').append(pay1); $('barbtn').append(pay2); $('firstStep').textContent = 'Pay from this page, or reply to the email this link came in.'; }
-    $('barbtn').append(barDl);
+    $('barbtn').append(accBar, barDl); sum.append(accStamp);
     if (!paid && q.pm) { $('pm').textContent = q.pm; $('pm').hidden = false; }
     if (q.ct) { $('ct').textContent = (paid ? 'Questions? ' : 'Questions, or ready to go ahead? ') + q.ct; $('ct').hidden = false; }
     $('payhead').textContent = paid ? 'Need anything?' : 'Ready to go ahead?';
     if ($('pm').hidden && $('ct').hidden) $('payhead').hidden = true;
     if (q.nt) { $('note').textContent = q.nt; $('notesec').hidden = false; }
-    if (paid) { $('flowsec').hidden = true; $('itemshead').textContent = ''; $('itemshead').append('What you ', el('em', 'paid for')); }
+    if (paid) { $('flowsec').hidden = true; if (units < 2) { $('itemshead').textContent = ''; $('itemshead').append('What you ', el('em', 'paid for')); } }
 
     $('dl2').textContent = paid ? 'Download receipt' : 'Download as PDF';
     $('dl').addEventListener('click', save); $('dl2').addEventListener('click', save);
@@ -529,21 +602,97 @@ footer .wrap { display: flex; justify-content: space-between; align-items: cente
       if (first) countUp(amt, f.total); else { run++; amt.textContent = money(f.total); }
       taxNote.textContent = f.tax ? 'Includes ' + money(f.tax) + ' tax' : ''; taxNote.hidden = !f.tax;
       $('baramt').textContent = money(f.total);
-      groups.forEach(function (g) { if (g.sum) { var t = 0; g.rows.forEach(function (r) { if (r.on) t += r.amt; }); g.sum.textContent = money(t); } });
+      if (boxPrice) {
+        var price = 0; per.forEach(function (r) { if (r.on) price += r.amt; });
+        boxPrice.textContent = money(price); tiles.forEach(function (t) { t.textContent = money(price); });
+        boxesRow.key.textContent = units + ' boxes × ' + money(price); boxesRow.val.textContent = money(price * units);
+      }
+      var dep = dp ? Math.round(f.total * dp) / 100 : 0;
+      if (dp) { depRow.val.textContent = depAmt.textContent = money(dep); balRow.val.textContent = money(f.total - dep); depBal.textContent = 'Balance after deposit: ' + money(f.total - dep); }
       opts.forEach(function (r) {
         r.tr.classList.toggle('out', !r.on);
         r.cell.textContent = r.on ? money(r.amt) : 'Not included';
       });
       // the payment link is for the quote as sent; a different pick needs a fresh link
       if (payLink) {
-        pay1.textContent = pay2.textContent = 'Pay ' + money(f.total);
-        $('paybtn').hidden = pay2.hidden = !all; barDl.hidden = all;
+        pay1.textContent = pay2.textContent = dp ? 'Pay deposit ' + money(dep) : 'Pay ' + money(f.total);
+        $('paybtn').hidden = !all;
         var out = opts.filter(function (r) { return !r.on; }).map(function (r) { return r.name; }).filter(function (n, i, a) { return a.indexOf(n) === i; });
         $('paywait').textContent = all ? '' : 'Going without ' + out.join(' and ') + '? Reply to the email this link came in and we will send a payment link for ' + money(f.total) + '.';
         $('paywait').hidden = all;
       }
+      // phone bar: one next step at a time. Accept first, then pay, otherwise download.
+      var showAccept = canAccept && !accepted, payOn = !!payLink && all;
+      $('accbtn').hidden = accBar.hidden = !showAccept;
+      if (pay2) pay2.hidden = !payOn || showAccept;
+      barDl.hidden = payOn || showAccept;
     }
     update(true);
+
+    // ---------- accepting the quote ----------
+    var longDay = function (iso) { return new Date(iso).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }); };
+    function showAccepted(a) {
+      accepted = a;
+      (a.off || []).forEach(function (i) { if (rows[i] && rows[i].opt) rows[i].on = false; });
+      rows.forEach(function (r) { if (r.box) { r.box.checked = r.on; r.box.disabled = true; } });
+      document.body.classList.add('accepted');
+      $('kindtext').textContent = word + ' ' + (q.n || '') + ' · Accepted';
+      $('accnote').textContent = 'Accepted by ' + a.name + ' on ' + longDay(a.at) + '.' + (a.emailed ? ' A copy of the agreement was emailed to ' + a.email + '.' : '');
+      $('accnote').hidden = false; $('opthint').hidden = true;
+      accStamp.textContent = 'Accepted by ' + a.name + ' · ' + longDay(a.at); accStamp.hidden = false;
+      update();
+    }
+    var dlg = $('dlg');
+    function openAccept() {
+      var f = figure(isOn), ds = $('dsum'); ds.textContent = '';
+      var line = function (k, v, c) { var d = el('div', null, c); d.append(el('span', k), el('span', v)); ds.append(d); };
+      opts.filter(function (r) { return !r.on; }).forEach(function (r) { line(r.name, 'Not included'); });
+      line('Total' + (units > 1 ? ' for ' + units + ' boxes' : ''), money(f.total), 't');
+      if (dp) { var dep = Math.round(f.total * dp) / 100; line('Deposit to start (' + dp + '%)', money(dep)); line('Balance after deposit', money(f.total - dep)); }
+      (q.mo || []).forEach(function (r) { line(r[0] + many, money((+r[1] || 0) * units) + ' / month'); });
+      $('termstext').textContent = terms; $('dterms').hidden = !terms;
+      $('astate').textContent = 'I accept quote ' + (q.n || '') + ' at the prices shown' + (terms ? ' and agree to the terms above' : '') + '. Typing my name here is my signature, and I understand this is a binding agreement.';
+      $('aerr').textContent = '';
+      if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+      $('aname').focus();
+    }
+    var closeAccept = function () { if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); };
+    $('accbtn').addEventListener('click', openAccept); accBar.addEventListener('click', openAccept);
+    $('acancel').addEventListener('click', closeAccept);
+    $('accform').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name = $('aname').value.trim(), email = $('aemail').value.trim(), err = $('aerr'), go = $('ago');
+      if (name.length < 2) { err.textContent = 'Type your full name.'; $('aname').focus(); return; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = 'Add the email your copy should go to.'; $('aemail').focus(); return; }
+      if (!$('aagree').checked) { err.textContent = 'Tick the box to agree.'; return; }
+      var off = []; rows.forEach(function (r, i) { if (r.opt && !r.on) off.push(i); });
+      err.textContent = ''; go.disabled = true; go.textContent = 'Recording…';
+      fetch(API + '/accept', { method: 'POST', body: JSON.stringify({ token: token, name: name, email: email, agree: true, off: off, company: $('acompany').value }) })
+        .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, status: r.status, j: j }; }); })
+        .then(function (r) {
+          if (!r.ok || !r.j.accepted) throw new Error(r.status === 409 ? 'expired' : 'failed');
+          closeAccept();
+          showAccepted({ name: r.j.accepted.name, at: r.j.accepted.at, off: r.j.accepted.off, email: email, emailed: !!r.j.emailed });
+          $('side').scrollIntoView({ block: 'center' });
+        })
+        .catch(function (x) {
+          err.textContent = x.message === 'expired' ? 'This quote has passed its good-until date. Get in touch and we will refresh it.' : 'That did not go through. Check your connection and try again, or reply to the email this link came in.';
+        })
+        .then(function () { go.disabled = false; go.textContent = 'Accept and sign'; });
+    });
+    // ask the service for the terms, and whether this exact link was accepted before
+    if (!paid && !late && window.fetch && window.TextEncoder) {
+      crypto.subtle.digest('SHA-256', new TextEncoder().encode(token))
+        .then(function (buf) { var h = ''; new Uint8Array(buf).forEach(function (b) { h += (b < 16 ? '0' : '') + b.toString(16); }); return fetch(API + '/state?h=' + h); })
+        .then(function (r) { if (!r.ok) throw new Error('state'); return r.json(); })
+        .then(function (st) {
+          if (st.accepted) { showAccepted(st.accepted); return; }
+          canAccept = true; terms = st.terms || '';
+          $('firstStep').textContent = payLink ? 'Press Accept on this page, then pay from here.' : 'Press Accept on this page.';
+          update();
+        })
+        .catch(function () {});
+    }
 
     $('doc').hidden = false;
     $('dl').hidden = false;
@@ -565,7 +714,7 @@ footer .wrap { display: flex; justify-content: space-between; align-items: cente
     .then(function (key) { return crypto.subtle.verify({ name: 'ECDSA', hash: 'SHA-256' }, key, bytes.slice(0, 64), bytes.slice(64)); })
     .then(function (ok) {
       if (!ok) { fail(); return; }
-      render(JSON.parse(new TextDecoder().decode(bytes.slice(64))));
+      render(JSON.parse(new TextDecoder().decode(bytes.slice(64))), frag);
     })
     .catch(fail);
 })();

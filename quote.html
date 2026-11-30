@@ -120,6 +120,13 @@ tr.off td.a, tr.off td.d { color: var(--green); }
 .pick input:checked { background: var(--red-btn); border-color: var(--red-btn); }
 .pick input:checked::after { transform: rotate(-45deg) scale(1); }
 .tag { display: inline-block; margin-left: 6px; padding: 3px 8px; border-radius: 999px; background: rgb(255 255 255 / .1); font: 600 .72rem/1 var(--body); font-style: normal; text-transform: uppercase; letter-spacing: .06em; color: var(--soft); vertical-align: 2px; white-space: nowrap; }
+tr.boxhead td { padding: 30px 0 12px; border-bottom: 1.5px solid color-mix(in srgb, var(--acc) 70%, transparent); }
+tr.boxhead:first-child td { padding-top: 18px; }
+tr.boxhead b { font: 800 1.35rem/1 var(--display); letter-spacing: -0.03em; text-transform: uppercase; }
+tr.boxhead span { font: 400 1.35rem/1 var(--serif); font-style: italic; color: var(--acc); }
+tr.boxsum td { padding: 14px 0; color: var(--soft); font-weight: 500; border-bottom: 0; }
+tr.boxsum td.a { color: var(--ink); font-weight: 700; }
+.show-s { display: none; }
 tr.out td { color: var(--soft); }
 tr.out td.q, tr.out td.e { text-decoration: line-through; }
 tr.out td.a { font-weight: 500; font-size: 1rem; }
@@ -184,6 +191,7 @@ footer .wrap { display: flex; justify-content: space-between; align-items: cente
 @media (max-width: 640px) {
   .flow { grid-template-columns: minmax(0, 1fr); }
   .hide-s { display: none; }
+  .show-s { display: table-cell; }
   td.d small { display: block; }
   .meta { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .meta div { border-bottom: 1px solid var(--line); margin-bottom: -1px; }
@@ -232,6 +240,11 @@ footer .wrap { display: flex; justify-content: space-between; align-items: cente
   td.d, td.a { font-size: inherit; }
   td.d small { display: none !important; }
   .hide-s { display: table-cell !important; }
+  .show-s { display: none !important; }
+  tr.boxhead td { padding: 14pt 0 6pt; }
+  tr.boxhead b, tr.boxhead span { font-size: 12pt; }
+  tr.boxhead, tr.boxsum { break-inside: avoid; break-after: avoid; }
+  .main > section { break-inside: auto; }
   .stamp { display: inline-block; align-self: flex-end; margin-top: 4pt; padding: 5pt 10pt; border-radius: 999px; border: 1.5px solid var(--green); color: var(--green); font: 600 10pt/1 var(--body); }
   .sum .mo span:first-child::before { background: none; padding: 0; color: var(--soft); }
   .note { color: var(--ink); font-size: inherit; }
@@ -267,7 +280,7 @@ footer .wrap { display: flex; justify-content: space-between; align-items: cente
       <dl class="meta glass rv" id="meta"></dl>
 
       <section class="rv" id="setupsec">
-        <h2>Your <em>setup</em></h2>
+        <h2 id="setuphead">Your <em>setup</em></h2>
         <ul class="setup" id="setup"></ul>
       </section>
 
@@ -387,6 +400,7 @@ footer .wrap { display: flex; justify-content: space-between; align-items: cente
 
   function render(q) {
     var paid = q.k === 'i';
+    var units = Math.min(50, Math.max(1, Math.floor(+q.u || 1)));
     var word = paid ? 'Invoice' : 'Quote';
     document.title = 'SentryBox | ' + word + ' ' + (q.n || '');
     document.body.classList.toggle('paid', paid);
@@ -409,6 +423,7 @@ footer .wrap { display: flex; justify-content: space-between; align-items: cente
     addMeta(word, q.n);
     addMeta('Date', day(q.d));
     if (paid) addMeta('Paid', day(q.pd)); else addMeta('Good until', day(q.x));
+    if (units > 1) addMeta('Boxes', String(units));
     addMeta('Jobsite', q.s);
 
     var setup = $('setup');
@@ -417,13 +432,24 @@ footer .wrap { display: flex; justify-content: space-between; align-items: cente
     addSetup(q.pw === 'pole' ? 'pole' : 'solar', 'Power', POWER[q.pw]);
     (q.ad || []).forEach(function (a) { addSetup(a, 'Add-on', ADD[a]); });
     if (!setup.children.length) $('setupsec').hidden = true;
+    if (units > 1) { $('setuphead').textContent = ''; $('setuphead').append('In each of your ', el('em', units + ' boxes')); }
     if ((q.ad || []).indexOf('install') > -1) $('lastStep').textContent = 'We mount it and get it running on site.';
 
     // price lines; a line marked optional can be switched off by the customer to see both totals
-    var rows = (q.it || []).map(function (r) {
+    // several boxes on one quote: each box gets its own copy of the lines, so every box is listed on its own.
+    // Line flags: 1 = optional, 2 = charged once for the whole order.
+    var rows = [], groups = [];
+    var mk = function (r, g) {
       var qty = +r[1] || 1, each = +r[2] || 0;
-      return { name: r[0], qty: qty, each: each, amt: qty * each, opt: !paid && !!r[3], on: true };
-    });
+      var o = { name: r[0], qty: qty, each: each, amt: qty * each, opt: !paid && !!(+r[3] & 1), on: true, g: g };
+      rows.push(o); g.rows.push(o);
+    };
+    if (units < 2) { groups.push({ rows: [] }); (q.it || []).forEach(function (r) { mk(r, groups[0]); }); }
+    else {
+      for (var bx = 1; bx <= units; bx++) { var g = { title: 'Box ' + bx, of: 'of ' + units, sumLabel: 'Box ' + bx + ' total', rows: [] }; (q.it || []).forEach(function (r) { if (!(+r[3] & 2)) mk(r, g); }); groups.push(g); }
+      var whole = { title: 'For the whole order', rows: [] }; (q.it || []).forEach(function (r) { if (+r[3] & 2) mk(r, whole); });
+      if (whole.rows.length) groups.push(whole);
+    }
     var opts = rows.filter(function (r) { return r.opt; });
     var isOn = function (r) { return r.on; };
     var figure = function (inc) {
@@ -432,7 +458,12 @@ footer .wrap { display: flex; justify-content: space-between; align-items: cente
       return { sub: sub, tax: tax, total: sub + tax };
     };
     var body = $('items');
-    rows.forEach(function (r) {
+    groups.forEach(function (g) {
+      if (g.title) { var hr = el('tr', null, 'boxhead'), hd = el('td'); hd.colSpan = 4; hd.append(el('b', g.title)); if (g.of) hd.append(' ', el('span', g.of)); hr.append(hd); body.append(hr); }
+      g.rows.forEach(line);
+      if (g.sumLabel) { var sr = el('tr', null, 'boxsum'), sl = el('td', g.sumLabel); sl.colSpan = 3; sl.className = 'hide-s'; var sl2 = el('td', g.sumLabel, 'show-s'); g.sum = el('td', '', 'r a'); sr.append(sl, sl2, g.sum); body.append(sr); }
+    });
+    function line(r) {
       var tr = el('tr', null, r.amt < 0 ? 'off' : ''), d = el('td', null, 'd');
       if (r.opt) {
         var lab = el('label', null, 'pick'), words = el('span', r.name);
@@ -444,20 +475,21 @@ footer .wrap { display: flex; justify-content: space-between; align-items: cente
       r.tr = tr; r.cell = el('td', money(r.amt), 'r a');
       tr.append(d, el('td', String(r.qty), 'r q hide-s'), el('td', money(r.each), 'r e hide-s'), r.cell);
       body.append(tr);
-    });
+    }
     var sum = $('sum');
     var row = function (k, v, cls) { var d = el('div', null, cls), val = el(cls === 'total' ? 'b' : 'span', v); d.append(el('span', k), val); sum.append(d); return { box: d, val: val }; };
     var subRow = row('Subtotal', ''), taxRow = row('Tax (' + (q.tx || 0) + '%)', ''), totalRow = row(paid ? 'Total paid' : 'Total', '', 'total');
-    (q.mo || []).forEach(function (r) { row(r[0], money(+r[1] || 0) + ' / month', 'mo'); });
+    var many = units > 1 ? ' (' + units + ' boxes)' : '';
+    (q.mo || []).forEach(function (r) { row(r[0] + many, money((+r[1] || 0) * units) + ' / month', 'mo'); });
     if (paid) sum.append(el('span', 'Paid ' + day(q.pd), 'stamp'));
 
     // the card at the side
     var top = $('stop'), amt = el('div', null, 's-amt'), taxNote = el('p', null, 's-sub');
     if (paid) { var seal = el('span', null, 'seal'); seal.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'; top.append(seal); }
-    top.append(el('div', paid ? 'Paid in full' : 'Total', 's-label'), amt);
+    top.append(el('div', (paid ? 'Paid in full' : 'Total') + (units > 1 ? ' · ' + units + ' boxes' : ''), 's-label'), amt);
     if (paid && q.pd) top.append(el('p', 'Paid ' + day(q.pd), 's-sub'));
     if (!paid) top.append(taxNote);
-    (q.mo || []).forEach(function (r) { var p = el('p', null, 's-sub'); p.append('Then ', el('b', money(+r[1] || 0) + ' / month'), ' for ' + r[0]); top.append(p); });
+    (q.mo || []).forEach(function (r) { var p = el('p', null, 's-sub'); p.append('Then ', el('b', money((+r[1] || 0) * units) + ' / month'), ' for ' + r[0] + many); top.append(p); });
 
     if (left !== null) {
       var u = $('until'), ut = $('untiltext');
@@ -497,6 +529,7 @@ footer .wrap { display: flex; justify-content: space-between; align-items: cente
       if (first) countUp(amt, f.total); else { run++; amt.textContent = money(f.total); }
       taxNote.textContent = f.tax ? 'Includes ' + money(f.tax) + ' tax' : ''; taxNote.hidden = !f.tax;
       $('baramt').textContent = money(f.total);
+      groups.forEach(function (g) { if (g.sum) { var t = 0; g.rows.forEach(function (r) { if (r.on) t += r.amt; }); g.sum.textContent = money(t); } });
       opts.forEach(function (r) {
         r.tr.classList.toggle('out', !r.on);
         r.cell.textContent = r.on ? money(r.amt) : 'Not included';
@@ -505,7 +538,7 @@ footer .wrap { display: flex; justify-content: space-between; align-items: cente
       if (payLink) {
         pay1.textContent = pay2.textContent = 'Pay ' + money(f.total);
         $('paybtn').hidden = pay2.hidden = !all; barDl.hidden = all;
-        var out = opts.filter(function (r) { return !r.on; }).map(function (r) { return r.name; });
+        var out = opts.filter(function (r) { return !r.on; }).map(function (r) { return r.name; }).filter(function (n, i, a) { return a.indexOf(n) === i; });
         $('paywait').textContent = all ? '' : 'Going without ' + out.join(' and ') + '? Reply to the email this link came in and we will send a payment link for ' + money(f.total) + '.';
         $('paywait').hidden = all;
       }

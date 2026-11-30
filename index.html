@@ -346,7 +346,7 @@ footer .mark { color: var(--ink); font-size: 1.15rem; }
         <li><b>Solar</b><span>Works anywhere</span></li>
         <li><b>Power pole</b><span>Battery backup available</span></li>
       </ul>
-      <a class="btn btn-w" href="order.html">See your options</a>
+      <a class="btn btn-w" href="order.html">Build your box</a>
     </div>
   </div>
 </section>
@@ -365,8 +365,8 @@ footer .mark { color: var(--ink); font-size: 1.15rem; }
         <li class="rv" style="--d:1"><b>IP67</b><span>Sealed against rain and dust.</span></li>
       </ul>
     </div>
-    <p class="sub box-foot rv">Eight HD bullet cameras, or two to three in 4K. Solar or power pole.</p>
-    <p class="box-cta rv"><a class="btn" href="order.html">See your options</a></p>
+    <p class="sub box-foot rv">Eight HD cameras, or 4K cameras that pan, tilt and zoom. Solar or pole power.</p>
+    <p class="box-cta rv"><a class="btn" href="order.html">Build your box</a></p>
   </div>
 </section>
 
@@ -395,7 +395,7 @@ footer .mark { color: var(--ink); font-size: 1.15rem; }
     <div class="faq rv">
       <details>
         <summary>Does it come with cameras?</summary>
-        <p>Yes. Choose eight HD bullet cameras or two to three 4K cameras, mounted on the box and ready to go. If you already have cameras you like, ask us about a box without them.</p>
+        <p>Yes. Choose eight HD cameras, or two 4K pan-tilt cameras plus a turret, mounted on the box and ready to go. If you already have cameras you like, ask us about a box without them.</p>
       </details>
       <details>
         <summary>Do you install it?</summary>
@@ -493,7 +493,7 @@ footer .mark { color: var(--ink); font-size: 1.15rem; }
 
   // picks carried over from the options page: sent along quietly, not shown or asked again
   var q = new URLSearchParams(location.search);
-  var PICK = { cams: { hd: '8 HD cameras', '4k': '4K cameras' }, power: { solar: 'Solar', pole: 'Power pole' }, battery: { 1: 'Battery backup' }, ai: { 1: 'AI detection' }, install: { 1: 'Installation' } };
+  var PICK = { cams: { hd: '8 HD cameras', '4k': '2 4K pan-tilt cameras + 1 turret' }, power: { solar: 'Solar', pole: 'Pole power' }, battery: { 1: 'Battery backup' }, ai: { 1: 'AI intrusion detection' }, siren: { 1: 'Siren' }, install: { 1: 'Installation' } };
   var picked = Object.keys(PICK).map(function (k) { return PICK[k][q.get(k)]; }).filter(Boolean);
   if (picked.length) { $('picks-field').value = picked.join(', '); }
 

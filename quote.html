@@ -112,23 +112,13 @@ tr.off td.a, tr.off td.d { color: var(--green); }
 .sum .mo span:first-child::before { content: "Monthly"; margin-right: 8px; padding: 3px 8px; border-radius: 999px; background: rgb(255 255 255 / .1); font: 600 .72rem/1 var(--body); text-transform: uppercase; letter-spacing: .06em; color: var(--soft); vertical-align: 1px; }
 .stamp { display: none; }
 
-/* optional lines: the total with and without, side by side */
+/* optional lines: a tick box in the price list switches the line on and off */
 .lead { color: var(--soft); margin: -8px 0 16px; }
-.opts { display: grid; gap: 12px; }
-.opt { border-radius: 22px; padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 14px; }
-.o-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
-.o-head b { font: 600 1.18rem/1.2 var(--display); letter-spacing: -0.02em; overflow-wrap: anywhere; }
-.o-head span { color: var(--soft); white-space: nowrap; font-variant-numeric: tabular-nums; }
-.seg { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
-.seg button { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-width: 0; padding: 14px 16px 16px; border-radius: 16px; border: 1.5px solid rgb(255 255 255 / .16); background: rgb(255 255 255 / .04); color: var(--soft); font: inherit; text-align: left; cursor: pointer; transition: border-color 160ms ease, background-color 160ms ease, transform 160ms var(--ease); }
-.seg button:active { transform: scale(.98); }
-.seg small { display: flex; align-items: center; gap: 8px; font: 600 .8rem/1 var(--body); text-transform: uppercase; letter-spacing: .07em; }
-.seg small::before { content: ""; width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid currentColor; }
-.seg b { font: 800 clamp(1.2rem, 2.3vw, 1.7rem)/1 var(--display); letter-spacing: -0.03em; opacity: .62; overflow-wrap: anywhere; }
-.seg button[aria-pressed="true"] { border-color: var(--acc); background: color-mix(in srgb, var(--acc) 14%, transparent); color: var(--ink); }
-.seg button[aria-pressed="true"] small::before { border-color: var(--acc); background: radial-gradient(circle, var(--acc) 0 45%, transparent 50%); }
-.seg button[aria-pressed="true"] b { opacity: 1; }
-@media (hover: hover) and (pointer: fine) { .seg button[aria-pressed="false"]:hover { border-color: rgb(255 255 255 / .34); } }
+.pick { display: inline-flex; align-items: flex-start; gap: 12px; cursor: pointer; }
+.pick input { appearance: none; -webkit-appearance: none; flex: none; width: 22px; height: 22px; margin: 2px 0 0; border-radius: 7px; border: 1.5px solid rgb(255 255 255 / .4); background: transparent; cursor: pointer; display: grid; place-items: center; transition: background-color 140ms ease, border-color 140ms ease; }
+.pick input::after { content: ""; width: 11px; height: 6px; margin-top: -2px; border-left: 2.2px solid #fff; border-bottom: 2.2px solid #fff; transform: rotate(-45deg) scale(0); transition: transform 160ms var(--ease); }
+.pick input:checked { background: var(--red-btn); border-color: var(--red-btn); }
+.pick input:checked::after { transform: rotate(-45deg) scale(1); }
 .tag { display: inline-block; margin-left: 6px; padding: 3px 8px; border-radius: 999px; background: rgb(255 255 255 / .1); font: 600 .72rem/1 var(--body); font-style: normal; text-transform: uppercase; letter-spacing: .06em; color: var(--soft); vertical-align: 2px; white-space: nowrap; }
 tr.out td { color: var(--soft); }
 tr.out td.q, tr.out td.e { text-decoration: line-through; }
@@ -216,7 +206,7 @@ footer .wrap { display: flex; justify-content: space-between; align-items: cente
   body::before, .nav .btn, .hero img, .hero::after, .bar, .flowsec, .side .btn, .s-top, .until, .s-rule, .seal { display: none !important; }
   .glass { background: none; border-color: var(--line); box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
   .rv { opacity: 1 !important; transform: none !important; }
-  .optsec, #paywait { display: none !important; }
+  #opthint, #paywait, .pick input { display: none !important; }
   .tag { background: none; padding: 0; }
   .w > span, .kind i { animation: none; transform: none; }
   .nav { position: static; }
@@ -281,14 +271,9 @@ footer .wrap { display: flex; justify-content: space-between; align-items: cente
         <ul class="setup" id="setup"></ul>
       </section>
 
-      <section class="rv optsec" id="optsec" hidden>
-        <h2>Your <em>options</em></h2>
-        <p class="lead">Pick either way. The total updates as you choose.</p>
-        <div class="opts" id="opts"></div>
-      </section>
-
       <section class="rv">
         <h2 id="itemshead">What's <em>included</em></h2>
+        <p class="lead" id="opthint" hidden>Untick an optional item to see your total without it.</p>
         <div class="bill glass">
           <table>
             <thead><tr><th>Item</th><th class="r hide-s">Qty</th><th class="r hide-s">Each</th><th class="r">Amount</th></tr></thead>
@@ -448,8 +433,13 @@ footer .wrap { display: flex; justify-content: space-between; align-items: cente
     };
     var body = $('items');
     rows.forEach(function (r) {
-      var tr = el('tr', null, r.amt < 0 ? 'off' : ''), d = el('td', r.name, 'd');
-      if (r.opt) d.append(' ', r.tag = el('em', 'Optional', 'tag'));
+      var tr = el('tr', null, r.amt < 0 ? 'off' : ''), d = el('td', null, 'd');
+      if (r.opt) {
+        var lab = el('label', null, 'pick'), words = el('span', r.name);
+        r.box = el('input'); r.box.type = 'checkbox'; r.box.checked = true;
+        r.box.addEventListener('change', function () { r.on = r.box.checked; update(); });
+        words.append(' ', r.tag = el('em', 'Optional', 'tag')); lab.append(r.box, words); d.append(lab);
+      } else d.textContent = r.name;
       if (r.qty !== 1) d.append(el('small', r.qty + ' × ' + money(r.each)));
       r.tr = tr; r.cell = el('td', money(r.amt), 'r a');
       tr.append(d, el('td', String(r.qty), 'r q hide-s'), el('td', money(r.each), 'r e hide-s'), r.cell);
@@ -497,20 +487,7 @@ footer .wrap { display: flex; justify-content: space-between; align-items: cente
     $('dl').addEventListener('click', save); $('dl2').addEventListener('click', save);
     $('barlabel').textContent = paid ? 'Paid in full' : 'Total';
 
-    // one card per optional line: the total with it and without it, side by side
-    opts.forEach(function (r) {
-      var card = el('div', null, 'opt glass'), head = el('div', null, 'o-head'), seg = el('div', null, 'seg');
-      head.append(el('b', r.name), el('span', (r.amt < 0 ? '' : '+') + money(r.amt)));
-      seg.setAttribute('role', 'group'); seg.setAttribute('aria-label', r.name);
-      var side = function (label, on) {
-        var b = el('button'), v = el('b'); b.type = 'button'; b.append(el('small', label), v);
-        b.addEventListener('click', function () { if (r.on === on) return; r.on = on; update(); });
-        seg.append(b); return { b: b, v: v };
-      };
-      r.yes = side('With', true); r.no = side('Without', false);
-      card.append(head, seg); $('opts').append(card);
-    });
-    if (opts.length) $('optsec').hidden = false;
+    if (opts.length) $('opthint').hidden = false;
 
     function update(first) {
       var f = figure(isOn), all = opts.every(isOn);
@@ -523,10 +500,6 @@ footer .wrap { display: flex; justify-content: space-between; align-items: cente
       opts.forEach(function (r) {
         r.tr.classList.toggle('out', !r.on);
         r.cell.textContent = r.on ? money(r.amt) : 'Not included';
-        r.tag.textContent = r.on ? 'Optional' : 'Optional · left out';
-        r.yes.b.setAttribute('aria-pressed', String(r.on)); r.no.b.setAttribute('aria-pressed', String(!r.on));
-        r.yes.v.textContent = money(figure(function (x) { return x === r || x.on; }).total);
-        r.no.v.textContent = money(figure(function (x) { return x !== r && x.on; }).total);
       });
       // the payment link is for the quote as sent; a different pick needs a fresh link
       if (payLink) {

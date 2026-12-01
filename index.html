@@ -161,6 +161,12 @@ section.sec { padding-block: clamp(88px, 13vw, 176px); position: relative; overf
 section.sec > .wrap { position: relative; z-index: 2; }
 
 /* the box */
+/* real night views from cameras on jobsites, laid out like the four-camera screen in the app */
+.footage .wrap { display: flex; flex-direction: column; gap: 24px; }
+.footage h2 { max-width: 16ch; }
+.cams { margin: clamp(16px, 3vw, 32px) 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.cams img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); }
+@media (max-width: 700px) { .cams { grid-template-columns: minmax(0, 1fr); } }
 .box { text-align: center; overflow: hidden; }
 .box h2 { margin-inline: auto; max-width: 12ch; }
 .box-stage { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1fr); align-items: center; gap: clamp(16px, 3vw, 48px); margin-top: clamp(40px, 6vw, 80px); }
@@ -340,6 +346,19 @@ footer .mark { color: var(--ink); font-size: 1.35rem; }
 
 </div>
 
+<section class="sec footage" id="footage">
+  <div class="wrap">
+    <h2 class="rv">Real footage <em>from our jobsites</em></h2>
+    <p class="sub rv" style="--d:1">Night views from SentryBox cameras on active jobsites.</p>
+    <ul class="cams">
+      <li class="rv"><img src="assets/jobsite-night-1.webp" width="1400" height="740" loading="lazy" decoding="async" alt="Night camera view of a two-storey house under construction with scaffolding around it"></li>
+      <li class="rv" style="--d:1"><img src="assets/jobsite-night-2.webp" width="1400" height="740" loading="lazy" decoding="async" alt="Night camera view of a jobsite entrance gate and the street outside it"></li>
+      <li class="rv"><img src="assets/jobsite-night-3.webp" width="1400" height="740" loading="lazy" decoding="async" alt="Night camera view of a jobsite entrance area with stacked pallets and scaffolding"></li>
+      <li class="rv" style="--d:1"><img src="assets/jobsite-night-4.webp" width="1400" height="740" loading="lazy" decoding="async" alt="Night camera view looking down a building wall through scaffolding"></li>
+    </ul>
+  </div>
+</section>
+
 <section class="solar" id="solar" aria-label="Power options">
   <picture><source media="(max-width: 700px)" srcset="assets/scene-solar-sm.webp"><img class="shot" src="assets/scene-solar.webp" width="2400" height="1357" loading="lazy" decoding="async" alt="A SentryBox on a steel pole in daylight with a large solar panel mounted behind it against a blue sky"></picture>
   <div class="wrap">
@@ -492,6 +511,7 @@ footer .mark { color: var(--ink); font-size: 1.35rem; }
       <h3>Product</h3>
       <a href="#night">How it works</a>
       <a href="#box">What's in the box</a>
+      <a href="#footage">Real footage</a>
       <a href="#solar">Power options</a>
       <a href="order.html">Build your box</a>
     </nav>

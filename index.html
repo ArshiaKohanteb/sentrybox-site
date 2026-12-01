@@ -7,11 +7,12 @@
 <meta name="description" content="SentryBox is a jobsite security box with cameras, its own internet and red and blue police lights in one weatherproof enclosure. Solar or pole power. Quotes within 24 hours.">
 <meta name="theme-color" content="#08090b">
 <meta property="og:title" content="SentryBox | Secure your jobsite from anywhere">
-<meta property="og:description" content="Cameras, internet and police-style strobes in one box. Solar or power pole.">
+<meta property="og:description" content="A weatherproof box with cameras, its own cellular internet and police lights. Solar or pole power.">
 <meta property="og:image" content="https://sentrysecurityla.com/assets/scene-strobes.webp">
 <link rel="canonical" href="https://sentrysecurityla.com/">
 <meta property="og:url" content="https://sentrysecurityla.com/">
 <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"SentryBox","url":"https://sentrysecurityla.com/","email":"info@sentrysecurityla.com","description":"Jobsite security cameras with built-in internet and police lights, in one weatherproof box."}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2308090b'/%3E%3Crect x='10' y='27' width='20' height='10' rx='5' fill='%232b6bff'/%3E%3Crect x='34' y='27' width='20' height='10' rx='5' fill='%23e1202c'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -64,6 +65,7 @@ h1 em, h2 em { font-family: var(--serif); font-style: italic; font-weight: 400; 
 
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: .55rem; min-height: 52px; padding: 0 24px; border: 0; border-radius: 999px; background: var(--red-btn); color: #fff; font: 600 1.0625rem/1 var(--body); text-decoration: none; cursor: pointer; transition: background-color 160ms var(--ease), transform 160ms var(--ease); }
 .btn:active { transform: scale(.97); }
+.btn:disabled { opacity: .6; cursor: default; }
 .btn-s { min-height: 44px; padding: 0 20px; font-size: .9375rem; }
 .ghost { display: inline-flex; align-items: center; gap: .5rem; min-height: 52px; padding: 0 24px; border-radius: 999px; font: 500 1.0625rem/1 var(--body); text-decoration: none; }
 .ghost::after { content: ""; width: 1em; height: 1em; background: currentColor; -webkit-mask: var(--arrow) center / contain no-repeat; mask: var(--arrow) center / contain no-repeat; transition: transform 200ms var(--ease); --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 5v14M6 13l6 6 6-6'/%3E%3C/svg%3E"); }
@@ -83,15 +85,15 @@ h1 em, h2 em { font-family: var(--serif); font-style: italic; font-weight: 400; 
 .nav nav a:not(.btn) { font-size: .9375rem; font-weight: 500; text-decoration: none; opacity: .82; transition: opacity 160ms var(--ease); }
 @media (hover: hover) and (pointer: fine) { .nav nav a:not(.btn):hover { opacity: 1; } }
 
-/* the reel: five full-screen pictures. Each one sticks, and the next slides up over it. */
+/* the reel: three full-screen pictures. Each one sticks, and the next slides up over it. */
 .scene { position: sticky; top: 0; height: 100svh; min-height: 520px; overflow: hidden; display: flex; align-items: flex-end; background: var(--bg); box-shadow: 0 -40px 80px rgb(0 0 0 / .65); }
 .scene picture, .scene .shot { position: absolute; inset: 0; width: 100%; height: 100%; }
 .scene .shot { object-fit: cover; object-position: var(--ox, 50%) var(--oy, 50%); transform-origin: var(--ox, 50%) 35%; }
 .scene::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(0deg, rgb(8 9 11 / .9) 0%, rgb(8 9 11 / .5) 24%, rgb(8 9 11 / 0) 50%), linear-gradient(90deg, rgb(8 9 11 / .62) 0%, rgb(8 9 11 / 0) 52%), linear-gradient(180deg, rgb(8 9 11 / .5) 0%, rgb(8 9 11 / 0) 16%); }
 .cap { position: relative; z-index: 2; width: 100%; padding-block: 0 clamp(32px, 7vh, 80px); }
 .pane { width: fit-content; max-width: 100%; display: flex; flex-direction: column; align-items: flex-start; gap: clamp(12px, 2vh, 24px); }
-.cap h1, .cap h2 { max-width: 12ch; text-shadow: 0 2px 30px rgb(0 0 0 / .5); }
-.cap .sub { color: #d9dbe0; text-shadow: 0 1px 14px rgb(0 0 0 / .7); }
+.cap h1, .cap h2 { max-width: 14ch; text-shadow: 0 2px 30px rgb(0 0 0 / .5); }
+.cap .sub { color: #d9dbe0; text-shadow: 0 1px 14px rgb(0 0 0 / .7); max-width: 34rem; }
 .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 24px; margin-top: 8px; }
 /* status row: the box reporting in */
 .status { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 0; padding: 0; list-style: none; }
@@ -129,6 +131,7 @@ h1 em, h2 em { font-family: var(--serif); font-style: italic; font-weight: 400; 
 .solar .wrap { position: relative; width: 100%; padding-block: calc(var(--nav) + 24px) 48px; }
 .glass { width: min(480px, 100%); display: flex; flex-direction: column; align-items: flex-start; gap: 20px; padding: clamp(24px, 3vw, 40px); border-radius: 24px; background: linear-gradient(160deg, rgb(12 26 60 / .5), rgb(12 26 60 / .3)); border: 1px solid rgb(255 255 255 / .42); box-shadow: inset 0 1px 0 rgb(255 255 255 / .35), 0 24px 48px rgb(0 0 0 / .24); -webkit-backdrop-filter: blur(22px) saturate(1.4); backdrop-filter: blur(22px) saturate(1.4); color: #fff; }
 .glass .sub { color: rgb(255 255 255 / .86); }
+.glass h2 { font-size: clamp(2rem, 4vw, 3.25rem); }
 .glass h2 em { color: #fff; }
 .glass ul { width: 100%; margin: 4px 0; padding: 0; list-style: none; border-top: 1px solid rgb(255 255 255 / .3); }
 .glass li { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 16px 0; border-bottom: 1px solid rgb(255 255 255 / .3); }
@@ -154,14 +157,6 @@ h1 em, h2 em { font-family: var(--serif); font-style: italic; font-weight: 400; 
 .more textarea { width: 100%; margin-top: 8px; min-height: 84px; padding: 12px 16px; font: 400 1rem/1.4 var(--body); color: var(--ink); background: rgb(255 255 255 / .07); border: 1px solid rgb(255 255 255 / .2); border-radius: 12px; resize: vertical; }
 .more textarea:focus-visible { outline: none; border-color: var(--red); }
 
-/* ticker: the spec sheet, moving */
-.ticker { overflow: hidden; padding-block: clamp(24px, 3.4vw, 44px); border-block: 1px solid var(--line); background: #050608; }
-.ticker div { display: flex; width: max-content; gap: clamp(28px, 4vw, 64px); padding-right: clamp(28px, 4vw, 64px); animation: tick 36s linear infinite; }
-.ticker span { display: inline-flex; align-items: center; gap: clamp(28px, 4vw, 64px); font: 800 clamp(2rem, 5vw, 4.25rem)/1 var(--display); letter-spacing: -0.035em; text-transform: uppercase; white-space: nowrap; color: transparent; -webkit-text-stroke: 1.5px rgb(255 255 255 / .55); }
-.ticker span::after { content: ""; width: .32em; height: .32em; border-radius: 50%; background: var(--red-btn); box-shadow: .5em 0 0 var(--blue); margin-right: .5em; }
-.ticker em { font: italic 400 1.14em/1 var(--serif); letter-spacing: -0.01em; text-transform: none; color: var(--red); -webkit-text-stroke: 0; }
-@keyframes tick { to { transform: translateX(-50%); } }
-
 section.sec { padding-block: clamp(88px, 13vw, 176px); position: relative; overflow: clip; }
 section.sec > .wrap { position: relative; z-index: 2; }
 
@@ -178,8 +173,13 @@ section.sec > .wrap { position: relative; z-index: 2; }
 .facts b { font: 700 clamp(1.75rem, 3.2vw, 3rem)/1 var(--display); letter-spacing: -0.04em; }
 .facts span { color: var(--soft); max-width: 15rem; }
 .facts li::before { content: ""; width: 44px; height: 2px; background: var(--red-btn); margin-bottom: 8px; }
-.box-foot { margin: clamp(40px, 6vw, 72px) auto 0; }
-.box-cta { margin-top: 24px; }
+.spec { max-width: 960px; margin: clamp(48px, 6vw, 80px) auto 0; text-align: left; }
+.spec h3 { font: 600 1.25rem/1.2 var(--display); letter-spacing: -0.02em; text-transform: none; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+.spec dl { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(24px, 4vw, 64px); }
+.spec dl div { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.spec dt { color: var(--soft); font-size: .9375rem; }
+.spec dd { margin: 0; font-size: 1rem; line-height: 1.45; }
+.box-cta { margin-top: 32px; }
 
 /* on a real site + setup */
 .real .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(32px, 7vw, 112px); align-items: center; }
@@ -214,19 +214,30 @@ section.sec > .wrap { position: relative; z-index: 2; }
 form { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: clamp(20px, 3vw, 36px); border-radius: 24px; }
 .f { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .f.full { grid-column: 1 / -1; }
-.f label { font: 500 .875rem/1.2 var(--body); color: var(--soft); }
+.f label { display: flex; justify-content: space-between; gap: 8px; font: 500 .875rem/1.2 var(--body); color: var(--soft); }
+.f.bad input { border-color: var(--red); }
+.f.bad label::after { content: "Required"; color: var(--red); }
 .f input, .f select, .f textarea { width: 100%; min-height: 48px; padding: 12px 16px; font: 400 1rem/1.4 var(--body); color: var(--ink); background: rgb(255 255 255 / .07); border: 1px solid rgb(255 255 255 / .2); border-radius: 12px; transition: border-color 160ms var(--ease); }
 .f textarea { min-height: 96px; resize: vertical; }
 .f input:focus-visible, .f select:focus-visible, .f textarea:focus-visible { outline: none; border-color: var(--red); }
 .f ::placeholder, .more ::placeholder { color: #8a8f98; }
 form .btn { grid-column: 1 / -1; }
-.note { grid-column: 1 / -1; text-align: center; font-size: .875rem; color: var(--soft); min-height: 1.4em; }
+.note { grid-column: 1 / -1; text-align: center; font-size: .9375rem; font-weight: 500; color: var(--ink); }
+.note:empty { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
-footer { border-top: 1px solid var(--line); color: var(--soft); font-size: .875rem; }
-footer .wrap { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding-block: 32px calc(28px + env(safe-area-inset-bottom, 0px)); }
-footer .mark { color: var(--ink); font-size: 1.15rem; }
-footer nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
-.fine { font-size: .875rem; color: var(--soft); }
+footer { border-top: 1px solid var(--line); color: var(--soft); font-size: .9375rem; }
+.foot { display: grid; grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr)) auto; gap: 40px clamp(24px, 4vw, 64px); padding-block: 64px 48px; }
+.foot-brand { display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
+.foot-brand p { max-width: 22rem; }
+footer .mark { color: var(--ink); font-size: 1.35rem; }
+.foot nav, .foot-contact { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.foot h3 { font: 500 .875rem/1.2 var(--body); letter-spacing: 0; text-transform: none; color: var(--ink); margin-bottom: 4px; }
+.foot a:not(.mark) { text-decoration: none; transition: color 160ms var(--ease); overflow-wrap: anywhere; }
+@media (hover: hover) and (pointer: fine) { .foot a:not(.mark):hover { color: var(--ink); } }
+.foot-legal { padding-block: 24px calc(24px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--line); font-size: .875rem; }
+@media (max-width: 900px) { .foot { grid-template-columns: repeat(2, minmax(0, 1fr)); } .foot-brand { grid-column: 1 / -1; } }
+@media (max-width: 520px) { .foot { grid-template-columns: minmax(0, 1fr); padding-block: 48px 32px; } }
+.fine { grid-column: 1 / -1; font-size: .875rem; color: var(--soft); text-align: center; text-wrap: balance; }
 
 /* glass only where a picture sits behind it (nav, hero link, the form over the strobes). Cards on the flat page are a raised surface with a hairline. */
 .nav, .ghost, form {
@@ -255,6 +266,7 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
   .box-stage figure { grid-column: 1 / -1; order: -1; max-width: 460px; margin-inline: auto; }
   .facts { gap: 32px; } .facts.l, .facts.r { text-align: left; align-items: stretch; } .facts.l li { align-items: flex-start; }
   .real .wrap, .faq-wrap, .close .wrap { grid-template-columns: minmax(0, 1fr); }
+  .spec dl { grid-template-columns: minmax(0, 1fr); }
   .real figure { max-width: 460px; }
   .faq details p { padding-right: 0; }
 }
@@ -265,11 +277,10 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
   .status li { padding: 8px 12px; font-size: .8125rem; }
   .btn { min-height: 48px; }
 }
-@media (max-width: 520px) { form { grid-template-columns: minmax(0, 1fr); } .ghost { display: none; } }
+@media (max-width: 520px) { form { grid-template-columns: minmax(0, 1fr); } .ghost { display: none; } .spec dl div { grid-template-columns: minmax(0, 1fr); gap: 4px; } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .wash i { animation: none; }
-  .ticker div { animation: none; }
   .wash { display: none; }
   .btn, .ghost::after, .faq summary::after, .chip span { transition: none; }
 }
@@ -281,10 +292,11 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
   <div class="wrap">
     <a class="mark" href="#top" aria-label="SentryBox home">Sentry<b>Box</b></a>
     <nav aria-label="Main">
-      <a href="#night">A night on site</a>
-      <a href="#box">The box</a>
-      <a href="order.html">Build your box</a>
+      <a href="#night">How it works</a>
+      <a href="#box">What's in the box</a>
+      <a href="#solar">Power</a>
       <a href="#questions">Questions</a>
+      <a href="order.html">Build your box</a>
       <a class="btn btn-s" href="#quote">Get a quote</a>
     </nav>
   </div>
@@ -298,51 +310,45 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
     <div class="wash" style="--wx:80%;--wy:28%" aria-hidden="true"><i></i><i></i></div>
     <div class="wrap cap"><div class="pane">
       <h1>Secure your jobsite <em>from anywhere</em></h1>
-      <p class="sub">Cameras, internet and police-style strobes. In one box.</p>
+      <p class="sub">A weatherproof box with cameras, its own cellular internet and red and blue police lights. Mount it, connect power and watch your site from your phone.</p>
       <div class="actions">
         <a class="btn" href="#quote">Get a quote</a>
-        <a class="ghost" href="#night">Watch a night on site</a>
+        <a class="ghost" href="#night">See how it works</a>
       </div>
     </div></div>
   </div>
 
   <span id="night"></span>
-  <section class="scene" style="--ox:80%" aria-label="Power cut">
+  <section class="scene" style="--ox:80%" aria-label="Battery backup">
     <picture><source media="(max-width: 700px)" srcset="assets/scene-powercut-sm.webp"><img class="shot" src="assets/scene-powercut.webp" width="2400" height="1357" loading="lazy" decoding="async" alt="Close view of the SentryBox on its pole with a severed power cable hanging below it. The site behind is dark but the box is still lit"></picture>
     <div class="wrap cap"><div class="pane">
-      <h2>Power cut. <em>Still running</em></h2>
+      <h2>Keeps running <em>when power is cut</em></h2>
+      <p class="sub">Add battery backup to a pole-powered box and it runs for 30 minutes or more after site power is lost.</p>
       <ul class="status"><li class="off"><span>Site power</span> Cut</li><li class="warn"><span>Battery</span> 30+ min</li><li><span>Cameras</span> Online</li></ul>
     </div></div>
   </section>
 
-  <section class="scene" style="--ox:78%" aria-label="Watching live">
+  <section class="scene" style="--ox:78%" aria-label="Live view">
     <picture><source media="(max-width: 700px)" srcset="assets/scene-phone-sm.webp"><img class="shot" src="assets/scene-phone.webp" width="2400" height="1357" loading="lazy" decoding="async" alt="A hand holding a phone in a dark bedroom. The screen shows a live camera view of the jobsite with the truck at the fence"></picture>
     <div class="wrap cap"><div class="pane">
-      <h2>You're watching <em>it live</em></h2>
+      <h2>Watch live <em>from your phone</em></h2>
+      <p class="sub">Every box has its own 4G LTE connection, so it needs no Wi-Fi on site.</p>
       <ul class="status"><li><span>Built-in 4G LTE</span> Connected</li><li><span>Site Wi-Fi</span> Not needed</li></ul>
-    </div></div>
-  </section>
-
-  <section class="scene" style="--ox:83%" aria-label="Morning">
-    <picture><source media="(max-width: 700px)" srcset="assets/scene-sunrise-sm.webp"><img class="shot" src="assets/scene-sunrise.webp" width="2400" height="1357" loading="lazy" decoding="async" alt="Sunrise at the same jobsite. Two workers walk in, the lumber and trailer are untouched, and the SentryBox is still on its pole"></picture>
-    <div class="wrap cap"><div class="pane">
-      <h2>Everything's <em>still there</em></h2>
       <div class="actions"><a class="btn" href="#quote">Get a quote</a></div>
     </div></div>
   </section>
+
 </div>
 
-<div class="ticker" aria-hidden="true"><div><span>Cameras</span><span><em>its own internet</em></span><span>Red + blue strobes</span><span><em>solar or power pole</em></span><span>IP67 sealed</span><span><em>watch from your phone</em></span><span>Cameras</span><span><em>its own internet</em></span><span>Red + blue strobes</span><span><em>solar or power pole</em></span><span>IP67 sealed</span><span><em>watch from your phone</em></span></div></div>
-
-<section class="solar" id="solar" aria-label="Solar option">
+<section class="solar" id="solar" aria-label="Power options">
   <picture><source media="(max-width: 700px)" srcset="assets/scene-solar-sm.webp"><img class="shot" src="assets/scene-solar.webp" width="2400" height="1357" loading="lazy" decoding="async" alt="A SentryBox on a steel pole in daylight with a large solar panel mounted behind it against a blue sky"></picture>
   <div class="wrap">
     <div class="glass rv">
-      <h2>Runs <em>on sun</em></h2>
-      <p class="sub">No site power needed</p>
+      <h2>Solar <em>or pole power</em></h2>
+      <p class="sub">Two ways to power the box. Choose the one that fits your site.</p>
       <ul>
-        <li><b>Solar</b><span>Works anywhere</span></li>
-        <li><b>Power pole</b><span>Battery backup available</span></li>
+        <li><b>Solar</b><span>For sites with no power</span></li>
+        <li><b>Pole power</b><span>Battery backup available</span></li>
       </ul>
       <a class="btn btn-w" href="order.html">Build your box</a>
     </div>
@@ -351,7 +357,7 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
 
 <section class="sec box" id="box">
   <div class="wrap">
-    <h2 class="rv">Everything <em>in one box</em></h2>
+    <h2 class="rv">What's <em>in the box</em></h2>
     <div class="box-stage">
       <ul class="facts l">
         <li class="rv"><b>4G LTE</b><span>Its own internet. SIM and data plan included.</span></li>
@@ -363,7 +369,19 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
         <li class="rv" style="--d:1"><b>IP67</b><span>Sealed against rain and dust.</span></li>
       </ul>
     </div>
-    <p class="sub box-foot rv">Eight HD cameras, or 4K cameras that pan, tilt and zoom. Solar or pole power.</p>
+    <div class="spec rv">
+      <h3>Specifications</h3>
+      <dl>
+        <div><dt>Cameras</dt><dd>Eight HD turret cameras, or two 4K pan-tilt-zoom cameras plus a front turret</dd></div>
+        <div><dt>Internet</dt><dd>Built-in 4G LTE. SIM and data plan included</dd></div>
+        <div><dt>Police lights</dt><dd>Red and blue, on the front and both sides</dd></div>
+        <div><dt>Power</dt><dd>Site power pole or solar panel</dd></div>
+        <div><dt>Battery backup</dt><dd>Optional with pole power. Runs 30 minutes or more</dd></div>
+        <div><dt>Enclosure</dt><dd>Hinged and weatherproof, sealed to IP67</dd></div>
+        <div><dt>Extras</dt><dd>AI intrusion detection, siren</dd></div>
+        <div><dt>Installation</dt><dd>Mount it yourself, or add installation</dd></div>
+      </dl>
+    </div>
     <p class="box-cta rv"><a class="btn" href="order.html">Build your box</a></p>
   </div>
 </section>
@@ -375,7 +393,7 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
       <figcaption class="tag">On a live jobsite</figcaption>
     </figure>
     <div>
-      <h2 class="rv">Up <em>in minutes</em></h2>
+      <h2 class="rv">Set up <em>in minutes</em></h2>
       <ol class="steps">
         <li class="rv">Mount it out of reach</li>
         <li class="rv" style="--d:1">Connect power</li>
@@ -389,7 +407,7 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
 
 <section class="sec" id="questions" style="padding-top:0">
   <div class="wrap faq-wrap">
-    <h2 class="rv">Good <em>questions</em></h2>
+    <h2 class="rv">Common <em>questions</em></h2>
     <div class="faq rv">
       <details>
         <summary>Does it come with cameras?</summary>
@@ -408,6 +426,10 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
         <p>Anywhere out of reach with power nearby: a temporary power pole, a post or a wall. When the job wraps, take it to the next one.</p>
       </details>
       <details>
+        <summary>How much does it cost?</summary>
+        <p>It depends on the power, cameras and extras you choose. Send a request and your quote arrives within 24 hours.</p>
+      </details>
+      <details>
         <summary>Can I order more than one?</summary>
         <p>Yes. Larger sites often run two or more, each with its own network name.</p>
       </details>
@@ -420,7 +442,7 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
   <div class="wrap">
     <div class="close-copy">
       <h2 class="rv">Don't wait for the <em>first break-in</em></h2>
-      <p class="sub rv" style="--d:1">Tell us about your jobs and how to reach you. We'll come back with a quote.</p>
+      <p class="sub rv" style="--d:1">Tell us about your jobs and how to reach you. Your quote arrives within 24 hours.</p>
       <ul class="ticks rv" style="--d:2">
         <li>Built, configured and tested before it ships</li>
         <li>Internet and data plan included</li>
@@ -452,8 +474,8 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
         <textarea id="q-msg" name="msg" aria-label="Note" placeholder="Where your sites are, timeline, anything else"></textarea>
       </details>
       <button class="btn" type="submit">Get a quote</button>
-      <p class="fine">Quotes arrive within 24 hours. By sending this you agree to our <a href="terms.html">terms</a> and <a href="privacy.html">privacy policy</a>.</p>
       <p class="note" id="form-note" role="status"></p>
+      <p class="fine">By sending this you agree to our <a href="terms.html">terms</a> and <a href="privacy.html">privacy policy</a>.</p>
     </form>
   </div>
 </section>
@@ -461,12 +483,32 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
 </main>
 
 <footer>
-  <div class="wrap">
-    <a class="mark" href="#top">Sentry<b>Box</b></a>
-    <span>Your crew goes home at night. SentryBox doesn't.</span>
-    <nav aria-label="More"><a href="order.html">Build your box</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a></nav>
-    <span>© <span id="yr">2026</span> SentryBox</span>
+  <div class="wrap foot">
+    <div class="foot-brand">
+      <a class="mark" href="#top">Sentry<b>Box</b></a>
+      <p>Jobsite security cameras with built-in internet and police lights, in one weatherproof box.</p>
+    </div>
+    <nav aria-label="Product">
+      <h3>Product</h3>
+      <a href="#night">How it works</a>
+      <a href="#box">What's in the box</a>
+      <a href="#solar">Power options</a>
+      <a href="order.html">Build your box</a>
+    </nav>
+    <nav aria-label="Company">
+      <h3>Company</h3>
+      <a href="#quote">Get a quote</a>
+      <a href="#questions">Common questions</a>
+      <a href="terms.html">Terms of service</a>
+      <a href="privacy.html">Privacy policy</a>
+    </nav>
+    <div class="foot-contact">
+      <h3>Contact</h3>
+      <a href="mailto:info@sentrysecurityla.com">info@sentrysecurityla.com</a>
+      <span>Quotes within 24 hours</span>
+    </div>
   </div>
+  <div class="wrap foot-legal"><span>© <span id="yr">2026</span> SentryBox. All rights reserved.</span></div>
 </footer>
 
 <script>
@@ -479,15 +521,24 @@ footer nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
   $('quote-form').addEventListener('submit', function (e) {
     e.preventDefault();
     var f = e.target, note = $('form-note'), btn = f.querySelector('button');
-    if (!f.name.value.trim()) { note.textContent = 'Add your name so we know who to reply to.'; f.name.focus(); return; }
-    if (!f.contact.value.trim()) { note.textContent = 'Add a phone number or email so we can reach you.'; f.contact.focus(); return; }
+    var empty = [f.name, f.contact].filter(function (i) {
+      var bad = !i.value.trim();
+      i.parentNode.classList.toggle('bad', bad);
+      if (bad) i.setAttribute('aria-invalid', 'true'); else i.removeAttribute('aria-invalid');
+      return bad;
+    });
+    if (empty.length) { note.textContent = ''; empty[0].focus(); return; }
     if (!QUOTE_ENDPOINT) { note.textContent = 'Quote requests are not connected yet. Nothing was sent.'; return; }
     btn.disabled = true; note.textContent = 'Sending';
     var d = new FormData(f);
     fetch(QUOTE_ENDPOINT, { method: 'POST', body: JSON.stringify({ name: d.get('name'), contact: d.get('contact'), jobs: d.getAll('jobs'), sites: d.get('sites') || '', picks: d.get('picks') || '', msg: d.get('msg') || '', company: d.get('company') || '' }) })
-      .then(function (r) { if (!r.ok) throw 0; f.reset(); note.textContent = 'Request sent. We will be in touch with a quote.'; })
+      .then(function (r) { if (!r.ok) throw 0; f.reset(); note.textContent = 'Request sent. Your quote arrives within 24 hours.'; })
       .catch(function () { note.textContent = 'That did not send. Check your connection and try again.'; })
       .then(function () { btn.disabled = false; });
+  });
+  $('quote-form').addEventListener('input', function (e) {
+    var box = e.target.parentNode;
+    if (box.classList.contains('bad') && e.target.value.trim()) { box.classList.remove('bad'); e.target.removeAttribute('aria-invalid'); }
   });
 
   // picks carried over from the options page: sent along quietly, not shown or asked again

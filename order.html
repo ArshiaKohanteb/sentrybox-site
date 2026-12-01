@@ -197,10 +197,11 @@ footer nav { display: flex; gap: 20px; }
   <div class="wrap">
     <a class="mark" href="./" aria-label="SentryBox home">Sentry<b>Box</b></a>
     <nav aria-label="Main">
-      <a href="./#night">A night on site</a>
-      <a href="./#box">The box</a>
-      <a href="order.html" aria-current="page">Build your box</a>
+      <a href="./#night">How it works</a>
+      <a href="./#box">What's in the box</a>
+      <a href="./#solar">Power</a>
       <a href="./#questions">Questions</a>
+      <a href="order.html" aria-current="page">Build your box</a>
       <a class="btn btn-s" href="./#quote" data-quote>Get a quote</a>
     </nav>
   </div>
@@ -324,8 +325,8 @@ footer nav { display: flex; gap: 20px; }
   <form class="steps" id="pick" novalidate>
     <div class="intro">
       <h1>Build <em>your box</em></h1>
-      <p class="sub">Two choices and a couple of extras. Watch it come together.</p>
-      <p class="inc-h">Already in every box</p>
+      <p class="sub">Choose power and cameras, add any extras, then request a quote. The drawing shows what you have picked.</p>
+      <p class="inc-h">Included in every box</p>
       <ul class="inc">
         <li><span>Weatherproof hinged enclosure</span></li>
         <li><span>Built-in cellular<small>Its own SIM, so you can watch from anywhere.</small></span></li>
@@ -337,10 +338,10 @@ footer nav { display: flex; gap: 20px; }
       <legend><span class="num">01</span><h2>Power</h2></legend>
       <div class="cards">
         <label class="card"><input type="radio" name="power" value="pole" data-label="Pole power" data-say="Wired to the power pole on your site."><h3>Pole power</h3><p>Plugs into the temporary power pole on your site.</p></label>
-        <label class="card"><input type="radio" name="power" value="solar" data-label="Solar" data-say="Solar panel on. No power pole needed."><h3>Solar</h3><p>No power pole? It runs on its own panel.</p></label>
+        <label class="card"><input type="radio" name="power" value="solar" data-label="Solar" data-say="Solar panel on. No power pole needed."><h3>Solar</h3><p>For sites with no power. Runs on its own panel.</p></label>
       </div>
       <div class="also" id="battwrap" hidden>
-        <label class="card tick"><input type="checkbox" name="battery" value="1" id="battery" data-label="Battery backup" data-say="Battery backup added. Power cut? It keeps running."><h3>Add battery backup</h3><p>If someone cuts the power, it keeps running.</p></label>
+        <label class="card tick"><input type="checkbox" name="battery" value="1" id="battery" data-label="Battery backup" data-say="Battery backup added. It keeps running if power is cut."><h3>Add battery backup</h3><p>If someone cuts the power, it keeps running.</p></label>
       </div>
     </fieldset>
 
@@ -356,7 +357,7 @@ footer nav { display: flex; gap: 20px; }
       <legend><span class="num">03</span><h2>Extras</h2><small>Optional</small></legend>
       <div class="cards">
         <label class="card tick"><input type="checkbox" name="ai" value="1" data-label="AI detection" data-say="AI intrusion detection on. It picks out a person."><h3>AI intrusion detection</h3><p>Picks out an intruder and alerts you.</p></label>
-        <label class="card tick"><input type="checkbox" name="siren" value="1" data-label="Siren" data-say="Siren added. Loud enough to send them running."><h3>Siren</h3><p>A loud alarm that scares them away.</p></label>
+        <label class="card tick"><input type="checkbox" name="siren" value="1" data-label="Siren" data-say="Siren added."><h3>Siren</h3><p>A loud alarm that sounds when someone is on site.</p></label>
       </div>
     </fieldset>
 

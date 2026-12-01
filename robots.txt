@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /quote.html
+Disallow: /admin.html
+
+Sitemap: https://sentrysecurityla.com/sitemap.xml

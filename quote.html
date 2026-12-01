@@ -198,6 +198,7 @@ body.accepted .kind i { background: var(--green); animation: none; }
 
 footer { color: var(--soft); font-size: .92rem; border-top: 1px solid var(--line); }
 footer .wrap { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding-block: 28px; }
+footer a { color: inherit; }
 
 /* shown when the link is missing, cut off or not ours */
 .bad { min-height: 100svh; display: flex; align-items: center; }
@@ -207,6 +208,7 @@ footer .wrap { display: flex; justify-content: space-between; align-items: cente
 @media (max-width: 940px) {
   .grid { grid-template-columns: minmax(0, 1fr); }
   .side { position: static; margin-top: 0; }
+  :root { --a11y-b: 84px; }
   .hero { min-height: min(76svh, 640px); }
   .hero img { --ox: 92%; }
   .hero img.solar { --ox: 76%; }
@@ -376,7 +378,7 @@ footer .wrap { display: flex; justify-content: space-between; align-items: cente
     </aside>
   </div>
 
-  <footer><div class="wrap"><span class="mark">Sentry<b>Box</b></span><span>This page is private to the link you were sent.</span></div></footer>
+  <footer><div class="wrap"><span class="mark">Sentry<b>Box</b></span><span>This page is private to the link you were sent.</span><span><a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a></span></div></footer>
 
   <div class="bar glass away" id="bar">
     <div><small id="barlabel"></small><b id="baramt"></b></div>
@@ -719,5 +721,6 @@ footer .wrap { display: flex; justify-content: space-between; align-items: cente
     .catch(fail);
 })();
 </script>
+<script src="assets/a11y.js" defer></script>
 </body>
 </html>

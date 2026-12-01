@@ -4,11 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SentryBox | Secure your jobsite from anywhere</title>
-<meta name="description" content="SentryBox is a jobsite security box with cameras, its own internet and red and blue strobes in one weatherproof enclosure. Solar or power pole.">
+<meta name="description" content="SentryBox is a jobsite security box with cameras, its own internet and red and blue police lights in one weatherproof enclosure. Solar or pole power. Quotes within 24 hours.">
 <meta name="theme-color" content="#08090b">
 <meta property="og:title" content="SentryBox | Secure your jobsite from anywhere">
 <meta property="og:description" content="Cameras, internet and police-style strobes in one box. Solar or power pole.">
-<meta property="og:image" content="https://sentrysecurityla.com/assets/scene-dusk.webp">
+<meta property="og:image" content="https://sentrysecurityla.com/assets/scene-strobes.webp">
+<link rel="canonical" href="https://sentrysecurityla.com/">
 <meta property="og:url" content="https://sentrysecurityla.com/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2308090b'/%3E%3Crect x='10' y='27' width='20' height='10' rx='5' fill='%232b6bff'/%3E%3Crect x='34' y='27' width='20' height='10' rx='5' fill='%23e1202c'/%3E%3C/svg%3E">
@@ -228,6 +229,8 @@ form .btn { grid-column: 1 / -1; }
 footer { border-top: 1px solid var(--line); color: var(--soft); font-size: .92rem; }
 footer .wrap { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding-block: 28px calc(28px + env(safe-area-inset-bottom, 0px)); }
 footer .mark { color: var(--ink); font-size: 1.15rem; }
+footer nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+.fine { font-size: .88rem; color: var(--soft); }
 
 /* glass: one recipe for every floating surface. Frosted, lit along the top edge. */
 .nav, .ghost, .facts li, .steps li, .faq details, form {
@@ -454,6 +457,7 @@ footer .mark { color: var(--ink); font-size: 1.15rem; }
         <textarea id="q-msg" name="msg" aria-label="Note" placeholder="Where your sites are, timeline, anything else"></textarea>
       </details>
       <button class="btn" type="submit">Get a quote</button>
+      <p class="fine">Quotes arrive within 24 hours. By sending this you agree to our <a href="terms.html">terms</a> and <a href="privacy.html">privacy policy</a>.</p>
       <p class="note" id="form-note" role="status"></p>
     </form>
   </div>
@@ -465,7 +469,7 @@ footer .mark { color: var(--ink); font-size: 1.15rem; }
   <div class="wrap">
     <a class="mark" href="#top">Sentry<b>Box</b></a>
     <span>Your crew goes home at night. SentryBox doesn't.</span>
-    <a href="order.html">Options and how it works</a>
+    <nav aria-label="More"><a href="order.html">Build your box</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a></nav>
     <span>© <span id="yr">2026</span> SentryBox</span>
   </div>
 </footer>
@@ -534,5 +538,6 @@ footer .mark { color: var(--ink); font-size: 1.15rem; }
   document.querySelectorAll('.rv').forEach(function (el) { rv.observe(el); });
 })();
 </script>
+<script src="assets/a11y.js" defer></script>
 </body>
 </html>

@@ -17,14 +17,14 @@
   }
 
   var css = [
-    '.a11y-btn{position:fixed;z-index:60;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(var(--a11y-b,16px) + env(safe-area-inset-bottom,0px));width:50px;height:50px;border-radius:50%;border:2px solid #fff;background:#1b4fd8;color:#fff;cursor:pointer;display:grid;place-items:center;box-shadow:0 8px 24px rgb(0 0 0/.5);padding:0}',
+    '.a11y-btn{position:fixed;z-index:60;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(var(--a11y-b,16px) + env(safe-area-inset-bottom,0px));width:50px;height:50px;border-radius:50%;border:1px solid rgb(0 0 0/.2);background:#f4f3ef;color:#0b0d10;cursor:pointer;display:grid;place-items:center;box-shadow:0 8px 24px rgb(0 0 0/.5);padding:0}',
     '.a11y-btn svg{width:28px;height:28px;fill:currentColor}',
     '.a11y-btn:focus-visible,.a11y-panel button:focus-visible{outline:3px solid #fff;outline-offset:3px}',
     '.a11y-panel{position:fixed;z-index:61;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(var(--a11y-b,16px) + 62px + env(safe-area-inset-bottom,0px));width:min(320px,calc(100vw - 28px));max-height:calc(100vh - 110px);overflow:auto;padding:16px;border-radius:20px;background:#111318;border:1px solid rgb(255 255 255/.25);box-shadow:0 24px 60px rgb(0 0 0/.7);color:#f4f3ef;font:500 16px/1.3 Figtree,"Helvetica Neue",Arial,sans-serif}',
     '.a11y-panel h2{margin:0 0 12px;font:700 18px/1.2 "Schibsted Grotesk",Arial,sans-serif;letter-spacing:-.01em;text-transform:none;color:#fff}',
     '.a11y-panel .opt{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:48px;margin:0 0 8px;padding:10px 14px;border-radius:12px;border:1.5px solid rgb(255 255 255/.25);background:rgb(255 255 255/.06);color:#fff;font:inherit;text-align:left;cursor:pointer}',
     '.a11y-panel .opt span{flex:none;padding:4px 9px;border-radius:999px;background:rgb(255 255 255/.14);font-size:13px;font-weight:600}',
-    '.a11y-panel .opt[aria-pressed="true"]{border-color:#fff;background:#1b4fd8}',
+    '.a11y-panel .opt[aria-pressed="true"]{border-color:#fff;background:rgb(255 255 255/.16)}',
     '.a11y-panel .opt[aria-pressed="true"] span{background:#fff;color:#111318}',
     '.a11y-panel .row{display:flex;gap:8px;margin-top:4px}',
     '.a11y-panel .row button{flex:1;min-height:44px;border-radius:12px;border:1.5px solid rgb(255 255 255/.25);background:transparent;color:#fff;font:inherit;cursor:pointer}',

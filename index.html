@@ -82,7 +82,8 @@ h1 em, h2 em { font-family: var(--serif); font-style: italic; font-weight: 400; 
 .mark { font: 700 1.35rem/1 var(--display); letter-spacing: -0.04em; text-decoration: none; }
 .mark b { color: var(--red); font-weight: 700; }
 .nav nav { display: flex; align-items: center; gap: 32px; }
-.nav nav a:not(.btn) { font-size: .9375rem; font-weight: 500; text-decoration: none; opacity: .82; transition: opacity 160ms var(--ease); }
+.nav .mark { padding-block: 10px; }
+.nav nav a:not(.btn) { padding-block: 10px; font-size: .9375rem; font-weight: 500; text-decoration: none; opacity: .82; transition: opacity 160ms var(--ease); }
 @media (hover: hover) and (pointer: fine) { .nav nav a:not(.btn):hover { opacity: 1; } }
 
 /* the reel: three full-screen pictures. Each one sticks, and the next slides up over it. */
@@ -161,25 +162,21 @@ section.sec { padding-block: clamp(88px, 13vw, 176px); position: relative; overf
 section.sec > .wrap { position: relative; z-index: 2; }
 
 /* the box */
-/* real night views from cameras on jobsites, laid out like the four-camera screen in the app */
-.footage .wrap { display: flex; flex-direction: column; gap: 24px; }
-.footage h2 { max-width: 16ch; }
-.cams { margin: clamp(16px, 3vw, 32px) 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.cams img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); }
-@media (max-width: 700px) { .cams { grid-template-columns: minmax(0, 1fr); } }
+/* real night views from cameras on jobsites, shown as one four-camera screen like the app's */
+.footage .wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(32px, 5vw, 56px); align-items: center; }
+.footage-copy { display: flex; flex-direction: column; gap: 24px; }
+.footage h2 { max-width: 14ch; }
+.cams { margin: 0; padding: 2px; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; border-radius: 16px; overflow: hidden; background: #000; border: 1px solid var(--line); }
+.cams img { display: block; width: 100%; height: auto; }
+.cams li:nth-child(1) img { border-top-left-radius: 13px; } .cams li:nth-child(2) img { border-top-right-radius: 13px; }
+.cams li:nth-child(3) img { border-bottom-left-radius: 13px; } .cams li:nth-child(4) img { border-bottom-right-radius: 13px; }
+@media (min-width: 1100px) { .footage .wrap { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); } .footage h2 { font-size: clamp(2rem, 3.4vw, 3.25rem); } }
+@media (max-width: 1099px) { .cams { max-width: 880px; } }
 .box { text-align: center; overflow: hidden; }
 .box h2 { margin-inline: auto; max-width: 12ch; }
-.box-stage { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1fr); align-items: center; gap: clamp(16px, 3vw, 48px); margin-top: clamp(40px, 6vw, 80px); }
-.box-stage figure { position: relative; margin: 0; }
-.box-stage img { width: 100%; filter: drop-shadow(0 40px 50px rgb(0 0 0 / .6)); }
-.facts { position: relative; display: flex; flex-direction: column; gap: clamp(16px, 4vw, 56px); margin: 0; padding: 0; list-style: none; }
-.facts li { display: flex; flex-direction: column; gap: 8px; padding: clamp(16px, 2vw, 24px); border-radius: 16px; }
-.facts.l { text-align: right; align-items: flex-end; } .facts.l li { align-items: flex-end; }
-.facts.r { text-align: left; }
-.facts b { font: 700 clamp(1.75rem, 3.2vw, 3rem)/1 var(--display); letter-spacing: -0.04em; }
-.facts span { color: var(--soft); max-width: 15rem; }
-.facts li::before { content: ""; width: 44px; height: 2px; background: var(--red-btn); margin-bottom: 8px; }
-.spec { max-width: 960px; margin: clamp(48px, 6vw, 80px) auto 0; text-align: left; }
+.box-stage { margin: clamp(24px, 4vw, 48px) auto 0; width: min(560px, 100%, 60svh); }
+.box-stage img { display: block; width: 100%; height: auto; filter: drop-shadow(0 40px 50px rgb(0 0 0 / .6)); }
+.spec { max-width: 960px; margin: clamp(32px, 5vw, 64px) auto 0; text-align: left; }
 .spec h3 { font: 600 1.25rem/1.2 var(--display); letter-spacing: -0.02em; text-transform: none; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
 .spec dl { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(24px, 4vw, 64px); }
 .spec dl div { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--line); }
@@ -236,13 +233,15 @@ footer { border-top: 1px solid var(--line); color: var(--soft); font-size: .9375
 .foot-brand { display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
 .foot-brand p { max-width: 22rem; }
 footer .mark { color: var(--ink); font-size: 1.35rem; }
-.foot nav, .foot-contact { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
-.foot h3 { font: 500 .875rem/1.2 var(--body); letter-spacing: 0; text-transform: none; color: var(--ink); margin-bottom: 4px; }
-.foot a:not(.mark) { text-decoration: none; transition: color 160ms var(--ease); overflow-wrap: anywhere; }
+.foot nav, .foot-contact { display: flex; flex-direction: column; align-items: flex-start; gap: 0; }
+.foot-contact span { padding-block: 6px; }
+.foot h3 { font: 500 .875rem/1.2 var(--body); letter-spacing: 0; text-transform: none; color: var(--ink); margin-bottom: 10px; }
+.foot a:not(.mark) { padding-block: 6px; text-decoration: none; transition: color 160ms var(--ease); overflow-wrap: anywhere; }
 @media (hover: hover) and (pointer: fine) { .foot a:not(.mark):hover { color: var(--ink); } }
 .foot-legal { padding-block: 24px calc(24px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--line); font-size: .875rem; }
 @media (max-width: 900px) { .foot { grid-template-columns: repeat(2, minmax(0, 1fr)); } .foot-brand { grid-column: 1 / -1; } }
 @media (max-width: 520px) { .foot { grid-template-columns: minmax(0, 1fr); padding-block: 48px 32px; } }
+.fine a { display: inline-block; padding-block: 4px; }
 .fine { grid-column: 1 / -1; font-size: .875rem; color: var(--soft); text-align: center; text-wrap: balance; }
 
 /* glass only where a picture sits behind it (nav, hero link, the form over the strobes). Cards on the flat page are a raised surface with a hairline. */
@@ -252,13 +251,18 @@ footer .mark { color: var(--ink); font-size: 1.35rem; }
   box-shadow: inset 0 1px 0 rgb(255 255 255 / .3), 0 24px 60px rgb(0 0 0 / .38);
   -webkit-backdrop-filter: blur(24px) saturate(1.6); backdrop-filter: blur(24px) saturate(1.6);
 }
-.facts li, .steps li, .faq details { background: var(--panel); border: 1px solid var(--line); box-shadow: inset 0 1px 0 rgb(255 255 255 / .08); }
+.steps li, .faq details { background: var(--panel); border: 1px solid var(--line); box-shadow: inset 0 1px 0 rgb(255 255 255 / .08); }
 @media (hover: hover) and (pointer: fine) {
   .faq details { transition: border-color 160ms var(--ease); }
   .faq details:hover { border-color: rgb(255 255 255 / .3); }
 }
 @media (prefers-reduced-transparency: reduce) {
-  .nav, .pane, .ghost, .facts li, .steps li, .faq details, form, .glass { background: rgb(16 18 22 / .96); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .nav, .pane, .ghost, .steps li, .faq details, form, .glass { background: rgb(16 18 22 / .96); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+
+@media (min-width: 901px) and (max-aspect-ratio: 3/2) {
+  .glass { width: min(400px, 100%); }
+  .solar .shot { object-position: 58% 50%; }
 }
 
 @media (max-width: 900px) {
@@ -268,9 +272,6 @@ footer .mark { color: var(--ink); font-size: 1.35rem; }
   .solar .wrap { padding-block: 0 28px; }
   .glass { width: 100%; border-radius: 20px; }
   .nav nav a:not(.btn) { display: none; }
-  .box-stage { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  .box-stage figure { grid-column: 1 / -1; order: -1; max-width: 460px; margin-inline: auto; }
-  .facts { gap: 32px; } .facts.l, .facts.r { text-align: left; align-items: stretch; } .facts.l li { align-items: flex-start; }
   .real .wrap, .faq-wrap, .close .wrap { grid-template-columns: minmax(0, 1fr); }
   .spec dl { grid-template-columns: minmax(0, 1fr); }
   .real figure { max-width: 460px; }
@@ -348,13 +349,15 @@ footer .mark { color: var(--ink); font-size: 1.35rem; }
 
 <section class="sec footage" id="footage">
   <div class="wrap">
-    <h2 class="rv">Real footage <em>from our jobsites</em></h2>
-    <p class="sub rv" style="--d:1">Night views from SentryBox cameras on active jobsites.</p>
-    <ul class="cams">
-      <li class="rv"><img src="assets/jobsite-night-1.webp" width="1400" height="740" loading="lazy" decoding="async" alt="Night camera view of a two-storey house under construction with scaffolding around it"></li>
-      <li class="rv" style="--d:1"><img src="assets/jobsite-night-2.webp" width="1400" height="740" loading="lazy" decoding="async" alt="Night camera view of a jobsite entrance gate and the street outside it"></li>
-      <li class="rv"><img src="assets/jobsite-night-3.webp" width="1400" height="740" loading="lazy" decoding="async" alt="Night camera view of a jobsite entrance area with stacked pallets and scaffolding"></li>
-      <li class="rv" style="--d:1"><img src="assets/jobsite-night-4.webp" width="1400" height="740" loading="lazy" decoding="async" alt="Night camera view looking down a building wall through scaffolding"></li>
+    <div class="footage-copy">
+      <h2 class="rv">Night views <em>from our jobsites</em></h2>
+      <p class="sub rv" style="--d:1">Stills from SentryBox cameras on active jobsites.</p>
+    </div>
+    <ul class="cams rv">
+      <li><img src="assets/jobsite-night-1.webp" width="1400" height="740" loading="lazy" decoding="async" alt="Night camera view of a two-storey house under construction with scaffolding around it"></li>
+      <li><img src="assets/jobsite-night-2.webp" width="1400" height="740" loading="lazy" decoding="async" alt="Night camera view of a jobsite entrance gate and the street outside it"></li>
+      <li><img src="assets/jobsite-night-3.webp" width="1400" height="740" loading="lazy" decoding="async" alt="Night camera view of a jobsite entrance area with stacked pallets and scaffolding"></li>
+      <li><img src="assets/jobsite-night-4.webp" width="1400" height="740" loading="lazy" decoding="async" alt="Night camera view looking down a building wall through scaffolding"></li>
     </ul>
   </div>
 </section>
@@ -377,17 +380,7 @@ footer .mark { color: var(--ink); font-size: 1.35rem; }
 <section class="sec box" id="box">
   <div class="wrap">
     <h2 class="rv">What's <em>in the box</em></h2>
-    <div class="box-stage">
-      <ul class="facts l">
-        <li class="rv"><b>4G LTE</b><span>Its own internet. SIM and data plan included.</span></li>
-        <li class="rv" style="--d:1"><b>30+ min</b><span>Add battery backup and it runs through a power cut.</span></li>
-      </ul>
-      <figure class="rv"><img src="assets/sentrybox-cut.webp" width="1417" height="1372" loading="lazy" alt="SentryBox: a grey weatherproof enclosure with cameras around it and blue and red light bars on the front"></figure>
-      <ul class="facts r">
-        <li class="rv"><b>Red + blue</b><span>Strobes that read as police from the street.</span></li>
-        <li class="rv" style="--d:1"><b>IP67</b><span>Sealed against rain and dust.</span></li>
-      </ul>
-    </div>
+    <figure class="box-stage rv"><img src="assets/sentrybox-cut.webp" width="1417" height="1372" loading="lazy" alt="SentryBox: a grey weatherproof enclosure with cameras around it and blue and red light bars on the front"></figure>
     <div class="spec rv">
       <h3>Specifications</h3>
       <dl>
@@ -511,7 +504,7 @@ footer .mark { color: var(--ink); font-size: 1.35rem; }
       <h3>Product</h3>
       <a href="#night">How it works</a>
       <a href="#box">What's in the box</a>
-      <a href="#footage">Real footage</a>
+      <a href="#footage">Jobsite views</a>
       <a href="#solar">Power options</a>
       <a href="order.html">Build your box</a>
     </nav>
